@@ -3,7 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>คนกลาง Station | สรุปแผนประกันจริง อ่านง่าย หน้าเดียวจบ</title>
+  <title>คนกลาง Station | สรุปแผนประกันอ่านง่าย หน้าเดียวจบ</title>
+  <meta name="description" content="เปรียบเทียบแผนประกันสุขภาพเหมาจ่าย พรีเชียส โพรเทคชัน และประกันโรคร้าย ซีไอ 50 อ่านง่าย หน้าเดียวจบ ดูแลโดย โจ &amp; โป่ง (FWD × FIN Broker)" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://khonklang-station.github.io/Khonklang-Station/" />
+  <meta property="og:title" content="คนกลาง Station | สรุปแผนประกันอ่านง่าย หน้าเดียวจบ" />
+  <meta property="og:description" content="เปรียบเทียบแผนประกันสุขภาพเหมาจ่าย พรีเชียส โพรเทคชัน และประกันโรคร้าย ซีไอ 50 อ่านง่าย หน้าเดียวจบ ดูแลโดย โจ &amp; โป่ง" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -63,42 +68,170 @@
       from { opacity: 0; transform: translateY(6px); }
       to { opacity: 1; transform: translateY(0); }
     }
+    .hero-banner-bg {
+      background: linear-gradient(105deg, #E14802 0%, #F2650C 48%, #F88B2C 100%);
+    }
+
     .animate-fade {
       animation: fadeIn 0.22s ease-out;
     }
   </style>
 </head>
-<body class="min-h-screen pb-28">
-  <!-- Header / Compact Hero -->
-  <header class="bg-gradient-to-br from-[#F26A1B] via-[#E6640E] to-[#C84E04] text-white">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 pt-5 pb-6">
-      <div class="flex items-center justify-between gap-3 mb-4">
-        <div class="flex items-center gap-3 min-w-0">
-          <div class="w-11 h-11 rounded-full bg-white/10 border border-white/25 flex items-center justify-center shrink-0">
-            <i data-lucide="shield-check" class="w-6 h-6 text-white"></i>
-          </div>
-          <div class="min-w-0">
-            <div class="flex items-center gap-2 flex-wrap">
-              <h1 class="text-lg sm:text-xl font-bold tracking-tight truncate">คนกลาง Station</h1>
-              <span class="text-xs font-medium px-2 py-0.5 rounded-full bg-white/20 text-white whitespace-nowrap">FWD × FIN Broker</span>
+<body class="min-h-screen pb-36">
+  <!-- Header / FWD Style Hero Banner -->
+  <header class="hero-banner-bg text-white relative overflow-hidden">
+    <div class="pointer-events-none absolute -top-24 -left-24 w-72 h-72 rounded-full bg-amber-300/15 blur-3xl"></div>
+    <div class="pointer-events-none absolute -bottom-24 right-1/4 w-72 h-72 rounded-full bg-orange-200/15 blur-3xl"></div>
+
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-5 sm:py-6 lg:py-7 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-center">
+        <!-- Left Content Column -->
+        <div class="lg:col-span-7">
+          <!-- Brand Row -->
+          <div class="flex items-center gap-2.5 mb-3">
+            <div class="w-10 h-10 rounded-full bg-white/15 border border-white/30 flex items-center justify-center shrink-0 shadow-sm">
+              <i data-lucide="shield-check" class="w-5 h-5 text-white"></i>
             </div>
-            <p class="text-xs text-orange-50/85 truncate">ดูแลโดย โจ &amp; โป่ง • ข้อมูลตรงตามเอกสารทางการ เปรียบเทียบโปร่งใส</p>
+            <div class="min-w-0">
+              <div class="flex items-center gap-2 flex-wrap">
+                <h1 class="text-lg sm:text-xl font-bold tracking-tight leading-tight">คนกลาง Station</h1>
+                <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-white/20 border border-white/25 text-white whitespace-nowrap">FWD • FIN Broker</span>
+              </div>
+              <p class="text-xs text-orange-50/95">ดูแลโดย โจ &amp; โป่ง • ข้อมูลตรงตามเอกสารทางการ เปรียบเทียบโปร่งใส</p>
+            </div>
+          </div>
+
+          <!-- Balanced Hero Headline -->
+          <h2 class="text-xl sm:text-2xl lg:text-[1.7rem] font-bold leading-snug tracking-tight drop-shadow-sm">
+            เลือกดูแผนประกันสุขภาพเหมาจ่าย<br />
+            และโรคร้ายแรง<span class="text-[#FFE066]">ในหน้าเดียว</span>
+          </h2>
+
+          <!-- 3 Crisp Checkmark Highlights -->
+          <ul class="mt-3 space-y-1.5 text-xs sm:text-sm text-white/95">
+            <li class="flex items-center gap-2">
+              <span class="w-4 h-4 rounded-full bg-white text-station-orange flex items-center justify-center shrink-0">
+                <i data-lucide="check" class="w-3 h-3 stroke-[3]"></i>
+              </span>
+              <span>กดสลับแพ็กเกจดูวงเงินจริง</span>
+            </li>
+            <li class="flex items-center gap-2">
+              <span class="w-4 h-4 rounded-full bg-white text-station-orange flex items-center justify-center shrink-0">
+                <i data-lucide="check" class="w-3 h-3 stroke-[3]"></i>
+              </span>
+              <span>กางดูรายละเอียดเงื่อนไขได้ทันที โดยไม่ต้องเปิดหลายหน้า</span>
+            </li>
+            <li class="flex items-center gap-2">
+              <span class="w-4 h-4 rounded-full bg-white text-station-orange flex items-center justify-center shrink-0">
+                <i data-lucide="check" class="w-3 h-3 stroke-[3]"></i>
+              </span>
+              <span>เปรียบเทียบง่าย • โปร่งใส • คุ้มครองครอบคลุม</span>
+            </li>
+          </ul>
+
+          <!-- CTA Buttons Row -->
+          <div class="mt-4 flex flex-wrap items-center gap-2">
+            <a
+              href="https://line.me/R/ti/p/@khonklang"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 bg-station-line hover:bg-green-600 active:scale-95 text-white text-xs sm:text-sm font-bold px-4 py-2 rounded-full transition shadow-md"
+            >
+              <i data-lucide="message-circle" class="w-4 h-4"></i>
+              <span>LINE @khonklang</span>
+            </a>
+            <a
+              href="#sectionPrecious"
+              class="inline-flex items-center gap-1.5 bg-white hover:bg-orange-50 active:scale-95 text-station-dark text-xs sm:text-sm font-bold px-4 py-2 rounded-full transition shadow-md"
+            >
+              <i data-lucide="bar-chart-3" class="w-4 h-4 text-station-orange"></i>
+              <span>เช็คแผน &amp; เปรียบเทียบฟรี</span>
+            </a>
+            <span class="inline-flex items-center text-xs font-medium px-3 py-1.5 rounded-full bg-white/15 border border-white/25 text-white">
+              ปรึกษาฟรี ไม่มีค่าใช้จ่าย
+            </span>
           </div>
         </div>
-        <a
-          href="https://line.me/R/ti/p/@khonklang"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="hidden sm:inline-flex items-center gap-1.5 bg-station-line hover:bg-green-600 text-white text-xs font-semibold px-3.5 py-2 rounded-full transition shadow-sm shrink-0"
-        >
-          <i data-lucide="message-circle" class="w-4 h-4"></i>
-          <span>LINE @khonklang</span>
-        </a>
-      </div>
 
-      <p class="text-sm sm:text-base text-white/95 leading-relaxed max-w-2xl">
-        เลือกดูแผนประกันสุขภาพเหมาจ่ายและโรคร้ายแรงในหน้าเดียว กดสลับแพ็กเกจดูวงเงินจริง และกางดูรายละเอียดเงื่อนไขได้ทันทีโดยไม่ต้องเปิดหลายหน้า
-      </p>
+        <!-- Right Interactive Tablet Mockup Column -->
+        <div class="lg:col-span-5 flex justify-center lg:justify-end">
+          <div class="w-full max-w-[360px] bg-gray-900 rounded-[22px] p-2 shadow-2xl border border-white/25 relative">
+            <!-- Subtle Tablet Camera Dot -->
+            <div class="w-1.5 h-1.5 rounded-full bg-gray-600 mx-auto mb-1.5"></div>
+            <!-- Tablet Screen -->
+            <div class="bg-[#FBF8F5] rounded-[14px] overflow-hidden text-gray-800 border border-gray-800/40">
+              <!-- Screen Header -->
+              <div class="bg-gradient-to-r from-[#E6640E] to-[#C84E04] px-3 py-2 flex items-center justify-between text-white">
+                <div class="flex items-center gap-1.5">
+                  <i data-lucide="tablet" class="w-3.5 h-3.5 text-amber-200"></i>
+                  <span class="text-xs font-bold">เลือกดูแผนประกัน</span>
+                </div>
+                <span class="text-[11px] bg-white/20 px-2 py-0.5 rounded-full">หน้าเดียวจบ</span>
+              </div>
+
+              <!-- Selectable Plan Preview Rows -->
+              <div class="p-2.5 space-y-2">
+                <button
+                  type="button"
+                  data-hero-jump="gold"
+                  class="w-full text-left bg-white hover:bg-orange-50/70 border border-orange-200 rounded-xl p-2.5 flex items-center justify-between gap-2 transition shadow-sm group"
+                >
+                  <div class="min-w-0">
+                    <div class="flex items-center gap-1.5">
+                      <span class="w-2 h-2 rounded-full bg-station-orange shrink-0"></span>
+                      <p class="text-xs font-bold text-gray-900 truncate">พรีเชียสฯ • แพ็กเกจโกลด์</p>
+                    </div>
+                    <p class="text-[11px] text-gray-500 pl-3.5">ค่าห้อง 6,000 บ. • OPD 10,000 บ.</p>
+                  </div>
+                  <span class="text-xs font-bold text-station-dark bg-orange-100 px-2 py-1 rounded-lg whitespace-nowrap shrink-0 group-hover:bg-station-orange group-hover:text-white transition">
+                    6 ล้าน
+                  </span>
+                </button>
+
+                <button
+                  type="button"
+                  data-hero-jump="platinum"
+                  class="w-full text-left bg-white hover:bg-orange-50/70 border border-gray-200 rounded-xl p-2.5 flex items-center justify-between gap-2 transition shadow-sm group"
+                >
+                  <div class="min-w-0">
+                    <div class="flex items-center gap-1.5">
+                      <span class="w-2 h-2 rounded-full bg-amber-500 shrink-0"></span>
+                      <p class="text-xs font-bold text-gray-900 truncate">พรีเชียสฯ • แพ็กเกจแพลทินัม</p>
+                    </div>
+                    <p class="text-[11px] text-gray-500 pl-3.5">ค่าห้อง 8,000 บ. • OPD 18,000 บ.</p>
+                  </div>
+                  <span class="text-xs font-bold text-station-dark bg-orange-50 px-2 py-1 rounded-lg whitespace-nowrap shrink-0 group-hover:bg-station-orange group-hover:text-white transition">
+                    12 ล้าน
+                  </span>
+                </button>
+
+                <button
+                  type="button"
+                  data-hero-jump="ci50"
+                  class="w-full text-left bg-white hover:bg-rose-50/70 border border-rose-200/80 rounded-xl p-2.5 flex items-center justify-between gap-2 transition shadow-sm group"
+                >
+                  <div class="min-w-0">
+                    <div class="flex items-center gap-1.5">
+                      <span class="w-2 h-2 rounded-full bg-rose-600 shrink-0"></span>
+                      <p class="text-xs font-bold text-gray-900 truncate">ประกันโรคร้าย ซีไอ 50</p>
+                    </div>
+                    <p class="text-[11px] text-gray-500 pl-3.5">เริ่มต้น 20% • รุนแรงรับเต็ม 100%</p>
+                  </div>
+                  <span class="text-xs font-bold text-rose-700 bg-rose-50 px-2 py-1 rounded-lg whitespace-nowrap shrink-0 group-hover:bg-rose-600 group-hover:text-white transition">
+                    50 โรค
+                  </span>
+                </button>
+              </div>
+
+              <!-- Screen Footer -->
+              <div class="px-3 py-1.5 bg-white border-t border-gray-100 flex items-center justify-between text-[11px] text-gray-500">
+                <span>กดที่แผนเพื่อข้ามไปดูรายละเอียด</span>
+                <span class="font-semibold text-station-orange">FWD</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   </header>
 
@@ -730,7 +863,7 @@
     href="https://line.me/R/ti/p/@khonklang"
     target="_blank"
     rel="noopener noreferrer"
-    class="fixed bottom-4 right-4 z-40 inline-flex items-center gap-2 bg-station-line hover:bg-green-600 active:scale-95 text-white font-semibold text-sm px-4 py-3 rounded-full shadow-lg hover:shadow-xl transition"
+    class="fixed bottom-16 right-4 z-40 inline-flex items-center gap-2 bg-station-line hover:bg-green-600 active:scale-95 text-white font-semibold text-sm px-4 py-2.5 rounded-full shadow-lg hover:shadow-xl transition"
     aria-label="ทัก LINE OA @khonklang"
   >
     <i data-lucide="message-circle" class="w-5 h-5"></i>
@@ -1674,6 +1807,25 @@
       if (areaBtn) {
         state.areaMode = areaBtn.dataset.areaMode;
         renderPrecious();
+        return;
+      }
+
+      const jumpBtn = e.target.closest('button[data-hero-jump]');
+      if (jumpBtn) {
+        const target = jumpBtn.dataset.heroJump;
+        if (target === 'ci50') {
+          state.activeTab = 'all';
+          renderTopTabs();
+          lucide.createIcons();
+          el.sectionCI50.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        } else {
+          state.activeTab = 'all';
+          state.selectedPkgId = target;
+          renderTopTabs();
+          renderPrecious();
+          lucide.createIcons();
+          el.sectionPrecious.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
         return;
       }
 
