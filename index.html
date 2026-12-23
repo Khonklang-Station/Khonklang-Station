@@ -1,0 +1,1724 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>คนกลาง Station | สรุปแผนประกันจริง อ่านง่าย หน้าเดียวจบ</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Prompt', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            station: {
+              dark: '#C84E04',
+              teal: '#E6640E',
+              soft: '#FFF3E8',
+              orange: '#E6640E',
+              orangeSoft: '#FFF0E3',
+              cream: '#FBF8F5',
+              line: '#06C755',
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    html {
+      font-size: 17px;
+    }
+    body {
+      font-family: 'Prompt', 'Inter', sans-serif;
+      background-color: #FBF8F5;
+      color: #1F2937;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .accordion-content {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.26s ease-out;
+    }
+    .accordion-content.open {
+      grid-template-rows: 1fr;
+    }
+    .accordion-inner {
+      overflow: hidden;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade {
+      animation: fadeIn 0.22s ease-out;
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-28">
+  <!-- Header / Compact Hero -->
+  <header class="bg-gradient-to-br from-[#F26A1B] via-[#E6640E] to-[#C84E04] text-white">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 pt-5 pb-6">
+      <div class="flex items-center justify-between gap-3 mb-4">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-11 h-11 rounded-full bg-white/10 border border-white/25 flex items-center justify-center shrink-0">
+            <i data-lucide="shield-check" class="w-6 h-6 text-white"></i>
+          </div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-2 flex-wrap">
+              <h1 class="text-lg sm:text-xl font-bold tracking-tight truncate">คนกลาง Station</h1>
+              <span class="text-xs font-medium px-2 py-0.5 rounded-full bg-white/20 text-white whitespace-nowrap">FWD × FIN Broker</span>
+            </div>
+            <p class="text-xs text-orange-50/85 truncate">ดูแลโดย โจ &amp; โป่ง • ข้อมูลตรงตามเอกสารทางการ เปรียบเทียบโปร่งใส</p>
+          </div>
+        </div>
+        <a
+          href="https://line.me/R/ti/p/@khonklang"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="hidden sm:inline-flex items-center gap-1.5 bg-station-line hover:bg-green-600 text-white text-xs font-semibold px-3.5 py-2 rounded-full transition shadow-sm shrink-0"
+        >
+          <i data-lucide="message-circle" class="w-4 h-4"></i>
+          <span>LINE @khonklang</span>
+        </a>
+      </div>
+
+      <p class="text-sm sm:text-base text-white/95 leading-relaxed max-w-2xl">
+        เลือกดูแผนประกันสุขภาพเหมาจ่ายและโรคร้ายแรงในหน้าเดียว กดสลับแพ็กเกจดูวงเงินจริง และกางดูรายละเอียดเงื่อนไขได้ทันทีโดยไม่ต้องเปิดหลายหน้า
+      </p>
+    </div>
+  </header>
+
+  <!-- Sticky Category Tabs -->
+  <nav class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-gray-200/80 shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar" id="categoryTabs" role="tablist" aria-label="หมวดหมู่แบบประกัน">
+        <!-- Rendered by JS -->
+      </div>
+      <button
+        id="openFullMatrixBtn"
+        type="button"
+        class="hidden md:inline-flex items-center gap-1.5 text-xs font-semibold text-station-orange bg-station-orangeSoft hover:bg-orange-100 border border-orange-200 px-3 py-2 rounded-xl whitespace-nowrap transition shrink-0"
+      >
+        <i data-lucide="table-2" class="w-3.5 h-3.5"></i>
+        <span>เทียบ 6 แพ็กเกจ พรีเชียสฯ</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 pt-5 space-y-7">
+
+    <!-- ============================================================ -->
+    <!-- SECTION 1: FWD PRECIOUS PROTECTION (เอฟดับบลิวดี พรีเชียส โพรเทคชัน) -->
+    <!-- ============================================================ -->
+    <section id="sectionPrecious" class="bg-white rounded-3xl border border-gray-200/90 shadow-sm overflow-hidden animate-fade">
+      <!-- Top Banner -->
+      <div class="p-5 sm:p-6 border-b border-gray-100 bg-gradient-to-br from-orange-50/80 via-white to-white">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-1 rounded-full bg-station-orange text-white">
+              FWD Insurance
+            </span>
+            <span class="inline-flex items-center gap-1 text-xs font-medium px-2.5 py-1 rounded-full bg-orange-100/80 text-orange-800 border border-orange-200/80">
+              <i data-lucide="heart-pulse" class="w-3.5 h-3.5"></i>
+              ประกันสุขภาพเหมาจ่าย (IPD + OPD)
+            </span>
+            <span class="text-xs text-gray-500">ฉบับปรับปรุงใหม่ มี.ค. 2568</span>
+          </div>
+          <button
+            id="openFullMatrixCardBtn"
+            type="button"
+            class="inline-flex items-center gap-1.5 text-xs font-semibold text-station-dark bg-station-soft hover:bg-orange-100/80 px-3 py-1.5 rounded-xl transition"
+          >
+            <i data-lucide="columns-3" class="w-3.5 h-3.5"></i>
+            <span>เทียบครบทั้ง 6 แพ็กเกจ</span>
+          </button>
+        </div>
+
+        <h2 class="text-xl sm:text-2xl font-bold text-gray-900 leading-snug">
+          เอฟดับบลิวดี พรีเชียส โพรเทคชัน
+        </h2>
+        <p class="text-sm sm:text-base text-gray-600 mt-1 leading-relaxed">
+          เหมาจ่าย ครอบคลุม คุ้มครอง ครบครัน — สัญญาหลักแบบประกันตลอดชีพ 99/99 (1) ทุน 60,000 บาท + สัญญาเพิ่มเติมสุขภาพ เอฟดับบลิวดี พรีเชียส แคร์
+        </p>
+
+        <!-- 5 Key Highlights -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 mt-4">
+          <div class="flex items-start gap-2.5 bg-white rounded-xl p-3 border border-orange-100">
+            <div class="w-7 h-7 rounded-lg bg-station-orangeSoft text-station-orange flex items-center justify-center shrink-0 mt-0.5">
+              <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+            </div>
+            <div>
+              <p class="text-sm font-bold text-gray-900">เหมาจ่ายสูงสุด 100 ล้านบาท/ปี</p>
+              <p class="text-sm text-gray-600 leading-relaxed">ครบทั้งผู้ป่วยใน IPD และผู้ป่วยนอก OPD ไม่จำกัดจำนวนครั้งต่อปี</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-2.5 bg-white rounded-xl p-3 border border-orange-100">
+            <div class="w-7 h-7 rounded-lg bg-station-orangeSoft text-station-orange flex items-center justify-center shrink-0 mt-0.5">
+              <i data-lucide="activity" class="w-4 h-4"></i>
+            </div>
+            <div>
+              <p class="text-sm font-bold text-gray-900">จัดเต็มเมื่อพบ 3 โรคร้ายแรง</p>
+              <p class="text-sm text-gray-600 leading-relaxed">รับเงินชดเชย + เพิ่มค่าห้องเป็น 2 เท่า (ตั้งแต่แพ็กเกจโกลด์ขึ้นไป)</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-2.5 bg-white rounded-xl p-3 border border-orange-100">
+            <div class="w-7 h-7 rounded-lg bg-station-orangeSoft text-station-orange flex items-center justify-center shrink-0 mt-0.5">
+              <i data-lucide="stethoscope" class="w-4 h-4"></i>
+            </div>
+            <div>
+              <p class="text-sm font-bold text-gray-900">ครอบคลุมการรักษาขั้นสูง</p>
+              <p class="text-sm text-gray-600 leading-relaxed">เคมีบำบัด, รังสีบำบัด, Targeted Therapy, ล้างไต, เปลี่ยนอวัยวะ</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-2.5 bg-white rounded-xl p-3 border border-orange-100">
+            <div class="w-7 h-7 rounded-lg bg-station-orangeSoft text-station-orange flex items-center justify-center shrink-0 mt-0.5">
+              <i data-lucide="calendar-heart" class="w-4 h-4"></i>
+            </div>
+            <div>
+              <p class="text-sm font-bold text-gray-900">คุ้มครองยาวถึงอายุ 99 ปี</p>
+              <p class="text-sm text-gray-600 leading-relaxed">ต่ออายุสัญญาเพิ่มเติมสุขภาพได้สูงสุดถึงอายุ 98 ปี</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-2.5 bg-white rounded-xl p-3 border border-orange-100 sm:col-span-2 lg:col-span-2">
+            <div class="w-7 h-7 rounded-lg bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0 mt-0.5">
+              <i data-lucide="badge-percent" class="w-4 h-4"></i>
+            </div>
+            <div>
+              <p class="text-sm font-bold text-gray-900">ไม่มีเคลม รับส่วนลดเบี้ย 10% ในปีถัดไป*</p>
+              <p class="text-sm text-gray-600 leading-relaxed">รับส่วนลด 10% ของเบี้ยสัญญาเพิ่มเติม พรีเชียส แคร์ หากไม่มีการเรียกร้องผลประโยชน์หมวด 1–16, 21–24 ในปีกรมธรรม์ก่อนหน้า</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Package Selector -->
+      <div class="p-5 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <p class="text-xs sm:text-sm font-bold text-station-dark flex items-center gap-1.5">
+            <i data-lucide="sliders-horizontal" class="w-4 h-4 text-station-orange"></i>
+            <span>เลือกดูรายละเอียดตามแพ็กเกจ (กดสลับได้ทันที)</span>
+          </p>
+          <span id="ppAreaBadge" class="text-xs font-medium px-2.5 py-0.5 rounded-full bg-station-soft text-station-dark">
+            อาณาเขต: ประเทศไทย
+          </span>
+        </div>
+
+        <div id="ppPlanSelector" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 mb-5" role="tablist" aria-label="เลือกแพ็กเกจ พรีเชียส โพรเทคชัน">
+          <!-- Package buttons rendered by JS -->
+        </div>
+
+        <!-- Selected Plan Summary Box -->
+        <div id="ppSummaryBox" class="rounded-2xl bg-station-cream border border-gray-200/80 p-4 sm:p-5 mb-4">
+          <!-- Rendered by JS -->
+        </div>
+
+        <!-- Accordions for Precious Protection -->
+        <div class="space-y-2.5" id="ppAccordions">
+          <!-- Accordion 1: 24-Category Exact Benefits -->
+          <div class="border border-gray-200/90 rounded-2xl overflow-hidden bg-white">
+            <button
+              type="button"
+              data-acc="pp-benefits"
+              aria-expanded="false"
+              class="w-full flex items-center justify-between gap-3 px-4 py-3.5 text-left hover:bg-gray-50 transition"
+            >
+              <span class="flex items-center gap-2 text-sm sm:text-base font-bold text-gray-900">
+                <i data-lucide="list-checks" class="w-4 h-4 text-station-orange shrink-0"></i>
+                <span id="ppBenefitsTitle">ตารางความคุ้มครองครบทั้ง 24 หมวด (แพ็กเกจโกลด์)</span>
+              </span>
+              <i data-lucide="chevron-down" data-acc-icon="pp-benefits" class="w-4 h-4 text-gray-500 transition-transform duration-200 shrink-0"></i>
+            </button>
+            <div data-acc-panel="pp-benefits" class="accordion-content">
+              <div class="accordion-inner">
+                <div id="ppBenefitsBody" class="px-4 pb-4 pt-1 border-t border-gray-100">
+                  <!-- Rendered by JS -->
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Accordion 2: Waiting Period Timeline -->
+          <div class="border border-gray-200/90 rounded-2xl overflow-hidden bg-white">
+            <button
+              type="button"
+              data-acc="pp-waiting"
+              aria-expanded="false"
+              class="w-full flex items-center justify-between gap-3 px-4 py-3.5 text-left hover:bg-gray-50 transition"
+            >
+              <span class="flex items-center gap-2 text-sm sm:text-base font-bold text-gray-900">
+                <i data-lucide="clock" class="w-4 h-4 text-station-teal shrink-0"></i>
+                <span>ระยะเวลารอคอย (Waiting Period) — คุ้มครองเมื่อไรบ้าง?</span>
+              </span>
+              <i data-lucide="chevron-down" data-acc-icon="pp-waiting" class="w-4 h-4 text-gray-500 transition-transform duration-200 shrink-0"></i>
+            </button>
+            <div data-acc-panel="pp-waiting" class="accordion-content">
+              <div class="accordion-inner">
+                <div class="px-4 pb-4 pt-3 border-t border-gray-100 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
+                  <div class="rounded-xl p-3 bg-emerald-50/70 border border-emerald-200/70">
+                    <span class="inline-block text-xs font-bold px-2 py-0.5 rounded-full bg-emerald-600 text-white mb-1.5">คุ้มครองทันที</span>
+                    <p class="text-sm text-gray-700 leading-relaxed">หากเกิดอุบัติเหตุฉุกเฉิน</p>
+                  </div>
+                  <div class="rounded-xl p-3 bg-orange-50/60 border border-orange-200/70">
+                    <span class="inline-block text-xs font-bold px-2 py-0.5 rounded-full bg-station-orange text-white mb-1.5">30 วัน</span>
+                    <p class="text-sm text-gray-700 leading-relaxed">เจ็บป่วยทั่วไป (IPD &amp; OPD), ค่าฉีดวัคซีน*, สายตา*, ทันตกรรม*</p>
+                  </div>
+                  <div class="rounded-xl p-3 bg-rose-50/60 border border-rose-200/70">
+                    <span class="inline-block text-xs font-bold px-2 py-0.5 rounded-full bg-rose-600 text-white mb-1.5">90 วัน</span>
+                    <p class="text-sm text-gray-700 leading-relaxed">รับเงินก้อน 3 โรคร้ายแรง (มะเร็งระยะลุกลาม, กล้ามเนื้อหัวใจตายเฉียบพลัน, หลอดเลือดสมองแตก/อุดตัน)</p>
+                  </div>
+                  <div class="rounded-xl p-3 bg-amber-50/70 border border-amber-200/70">
+                    <span class="inline-block text-xs font-bold px-2 py-0.5 rounded-full bg-amber-600 text-white mb-1.5">120 วัน</span>
+                    <p class="text-sm text-gray-700 leading-relaxed">8 กลุ่มโรคเฉพาะ (เนื้องอก/ถุงน้ำ/มะเร็ง, ริดสีดวง, ไส้เลื่อน, ต้อเนื้อ/ต้อกระจก, ทอนซิล/อดีนอยด์, นิ่ว, เส้นเลือดขอดที่ขา, เยื่อบุโพรงมดลูกเจริญผิดที่) + แพทย์ทางเลือก*</p>
+                  </div>
+                  <div class="rounded-xl p-3 bg-orange-50/70 border border-orange-200/70">
+                    <span class="inline-block text-xs font-bold px-2 py-0.5 rounded-full bg-station-dark text-white mb-1.5">365 วัน</span>
+                    <p class="text-sm text-gray-700 leading-relaxed">ตรวจสุขภาพประจำปี*, รักษาจิตเวช* • และเมื่อต่อเนื่อง 365 วัน + ต่ออายุปีถัดไป: ตั้งครรภ์/คลอดบุตร* และภาวะแทรกซ้อน* (อายุ 18–50 ปี)</p>
+                  </div>
+                </div>
+                <p class="px-4 pb-3 text-xs text-gray-500">*ผลประโยชน์ที่มีเครื่องหมายดอกจันคุ้มครองภายในประเทศไทยเท่านั้น</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Accordion 3: Sample Annual Premiums (Page 9 Exact) -->
+          <div class="border border-gray-200/90 rounded-2xl overflow-hidden bg-white">
+            <button
+              type="button"
+              data-acc="pp-premium"
+              aria-expanded="false"
+              class="w-full flex items-center justify-between gap-3 px-4 py-3.5 text-left hover:bg-gray-50 transition"
+            >
+              <span class="flex items-center gap-2 text-sm sm:text-base font-bold text-gray-900">
+                <i data-lucide="calculator" class="w-4 h-4 text-station-teal shrink-0"></i>
+                <span id="ppPremiumTitle">ตัวอย่างเบี้ยประกันภัยรายปี (ปีแรก) — แพ็กเกจโกลด์</span>
+              </span>
+              <i data-lucide="chevron-down" data-acc-icon="pp-premium" class="w-4 h-4 text-gray-500 transition-transform duration-200 shrink-0"></i>
+            </button>
+            <div data-acc-panel="pp-premium" class="accordion-content">
+              <div class="accordion-inner">
+                <div class="px-4 pb-4 pt-3 border-t border-gray-100 space-y-3">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div class="inline-flex rounded-xl bg-gray-100 p-1" role="group" aria-label="เลือกแบบความรับผิดส่วนแรก">
+                      <button
+                        type="button"
+                        data-deduct-mode="no"
+                        class="pp-deduct-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition"
+                      >
+                        ไม่มีความรับผิดส่วนแรก
+                      </button>
+                      <button
+                        type="button"
+                        data-deduct-mode="yes"
+                        class="pp-deduct-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition"
+                      >
+                        มีความรับผิดส่วนแรก
+                      </button>
+                    </div>
+                    <div id="ppAreaToggleWrap" class="hidden inline-flex rounded-xl bg-orange-50 border border-orange-200 p-1" role="group" aria-label="เลือกอาณาเขตความคุ้มครอง">
+                      <button
+                        type="button"
+                        data-area-mode="th"
+                        class="pp-area-btn px-3 py-1 rounded-lg text-xs font-semibold transition"
+                      >
+                        ประเทศไทย
+                      </button>
+                      <button
+                        type="button"
+                        data-area-mode="ww"
+                        class="pp-area-btn px-3 py-1 rounded-lg text-xs font-semibold transition"
+                      >
+                        ทั่วโลก
+                      </button>
+                    </div>
+                  </div>
+                  <div id="ppPremiumTableWrap">
+                    <!-- Rendered by JS -->
+                  </div>
+                  <p class="text-xs text-gray-500 leading-relaxed">
+                    หมายเหตุ: เบี้ยประกันภัยรายปี (ปีแรก) สำหรับขั้นอาชีพ 1 และ 2 (รวมสัญญาหลักตลอดชีพ 99/99 (1) ทุน 60,000 บาท + พรีเชียส แคร์) • เบี้ยสัญญาเพิ่มเติมปรับตามอายุที่เพิ่มขึ้น
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Accordion 4: Key Conditions, Deductible & Omne Claim -->
+          <div class="border border-gray-200/90 rounded-2xl overflow-hidden bg-white">
+            <button
+              type="button"
+              data-acc="pp-conditions"
+              aria-expanded="false"
+              class="w-full flex items-center justify-between gap-3 px-4 py-3.5 text-left hover:bg-gray-50 transition"
+            >
+              <span class="flex items-center gap-2 text-sm sm:text-base font-bold text-gray-900">
+                <i data-lucide="file-warning" class="w-4 h-4 text-amber-600 shrink-0"></i>
+                <span>เงื่อนไขรับประกัน ข้อยกเว้นหลัก และวิธีเคลมผ่านแอป Omne by FWD</span>
+              </span>
+              <i data-lucide="chevron-down" data-acc-icon="pp-conditions" class="w-4 h-4 text-gray-500 transition-transform duration-200 shrink-0"></i>
+            </button>
+            <div data-acc-panel="pp-conditions" class="accordion-content">
+              <div class="accordion-inner">
+                <div class="px-4 pb-4 pt-3 border-t border-gray-100 space-y-3 text-sm text-gray-700 leading-relaxed">
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div class="bg-station-cream rounded-xl p-3.5 border border-gray-200/70">
+                      <p class="font-bold text-station-dark mb-1.5">เงื่อนไขสัญญาหลัก &amp; การรับประกัน</p>
+                      <ul class="space-y-1">
+                        <li>• <strong>สัญญาหลัก ตลอดชีพ 99/99 (1):</strong> ทุน 60,000 บาท อายุรับประกัน 1 เดือน 1 วัน – 75 ปี คุ้มครองและชำระเบี้ยถึงอายุ 99 ปี (เสียชีวิตหรืออยู่ครบกำหนดรับ 102% ของทุน หรือ 102% ของเบี้ยสัญญาหลัก หรือมูลค่าเวนคืน แล้วแต่จำนวนใดมากกว่า)</li>
+                        <li>• <strong>สัญญาเพิ่มเติม พรีเชียส แคร์:</strong> บรอนซ์–แพลทินัม รับอายุ 1 เดือน 1 วัน – 75 ปี / แซฟไฟร์–ไดมอนด์ รับอายุ 11 – 75 ปี ต่ออายุได้สูงสุดถึงอายุ 98 ปี (คุ้มครองถึง 99 ปี)</li>
+                        <li>• <strong>การเข้าพักรักษาตัวครั้งเดียวกัน:</strong> หากกลับมารักษาด้วยโรค/บาดเจ็บเดิมและยังไม่หายภายใน 90 วัน นับจากวันที่ออก รพ. ครั้งสุดท้าย ถือเป็นครั้งเดียวกัน</li>
+                      </ul>
+                    </div>
+                    <div class="bg-station-cream rounded-xl p-3.5 border border-gray-200/70">
+                      <p class="font-bold text-station-dark mb-1.5">ข้อยกเว้นหลัก &amp; ข้อควรทราบ (มีทั้งหมด 17 ข้อ)</p>
+                      <ul class="space-y-1">
+                        <li>• ความผิดปกติแต่กำเนิด/พันธุกรรม (เว้นแต่คุ้มครองมาไม่น้อยกว่า 1 ปีและปรากฏอาการหลังอายุครบ 16 ปีบริบูรณ์)</li>
+                        <li>• การเสริมสวย สิว ฝ้า กระ ผมร่วง ลดน้ำหนัก (เว้นแต่ผ่าแก้ไขเต้านม/องคชาตผิดรูปจากอุบัติเหตุหรือโรคร้ายแรง)</li>
+                        <li>• การพักฟื้นที่ไม่จำเป็นทางการแพทย์, การรักษาที่อยู่ระหว่างทดลอง, การนอนกรน/หยุดหายใจขณะหลับ, การทำร้ายตนเอง</li>
+                        <li>• <strong>Copayment:</strong> บริษัทฯ ขอสงวนสิทธิ์เพิ่มเงื่อนไขค่าใช้จ่ายร่วม (Copayment) ในการต่ออายุปีกรมธรรม์ตามเกณฑ์ประกันสุขภาพ</li>
+                        <li>• <strong>ลดหย่อนภาษี:</strong> ใช้สิทธิลดหย่อนภาษีเงินได้บุคคลธรรมดาได้ตามเกณฑ์กฎหมาย</li>
+                      </ul>
+                    </div>
+                  </div>
+                  <div class="bg-orange-50/70 rounded-xl p-3.5 border border-orange-200/70">
+                    <p class="font-bold text-station-orange mb-1">เคลมออนไลน์ผ่านแอป Omne by FWD (ไม่ต้องส่งเอกสารตัวจริง)</p>
+                    <p>ยื่นเคลมได้ทั้ง OPD, ผ่าตัดผู้ป่วยนอก, นอน รพ./ค่าชดเชยรายวัน, โรคร้ายแรง และทุพพลภาพ (ยกเว้นกรณีเสียชีวิต) แค่ถ่ายรูปใบเสร็จ + ใบรับรองแพทย์ (ไม่จำกัดจำนวนรูป รูปละไม่เกิน 5 MB) รอแจ้งผลภายใน 3 วันทำการ หรือรู้ผลอนุมัติอัตโนมัติตามเงื่อนไข</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CTA Row for Precious Protection -->
+        <div class="mt-5 pt-4 border-t border-gray-100 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+          <p class="text-xs text-gray-500">
+            อยากเช็คเบี้ยจริงตามอายุของคุณ หรือเปรียบเทียบกับแผนเดิมที่มีอยู่?
+          </p>
+          <a
+            id="ppLineBtn"
+            href="https://line.me/R/ti/p/@khonklang"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center gap-2 bg-station-line hover:bg-green-600 text-white text-xs sm:text-sm font-semibold px-5 py-2.5 rounded-xl transition shadow-sm shrink-0"
+          >
+            <i data-lucide="message-circle" class="w-4 h-4"></i>
+            <span id="ppLineBtnText">สอบถามแพ็กเกจโกลด์ ทาง LINE @khonklang</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- SECTION 2: FWD CI 50 (ประกันโรคร้าย ซีไอ 50)                   -->
+    <!-- ============================================================ -->
+    <section id="sectionCI50" class="bg-white rounded-3xl border border-gray-200/90 shadow-sm overflow-hidden animate-fade">
+      <!-- Top Banner -->
+      <div class="p-5 sm:p-6 border-b border-gray-100 bg-gradient-to-br from-rose-50/70 via-white to-white">
+        <div class="flex flex-wrap items-center gap-2 mb-3">
+          <span class="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-1 rounded-full bg-station-orange text-white">
+            FWD Insurance
+          </span>
+          <span class="inline-flex items-center gap-1 text-xs font-medium px-2.5 py-1 rounded-full bg-rose-100/80 text-rose-800 border border-rose-200/80">
+            <i data-lucide="shield-alert" class="w-3.5 h-3.5"></i>
+            ประกันโรคร้ายแรง เจอ จ่าย จบ (รับเงินก้อน)
+          </span>
+        </div>
+
+        <h2 class="text-xl sm:text-2xl font-bold text-gray-900 leading-snug">
+          ประกันโรคร้าย ซีไอ 50 (FWD CI 50)
+        </h2>
+        <p class="text-sm sm:text-base text-gray-600 mt-1 leading-relaxed">
+          สัญญาเพิ่มเติมการประกันภัยโรคร้ายแรง คุ้มครอง 50 โรคร้ายที่พบบ่อยในประเทศไทย + กรณีเสียชีวิต รับเงินก้อนเพื่อใช้รักษาหรือพักฟื้นได้ตามใจ คุ้มครองยาวถึงอายุ 85 ปี
+        </p>
+
+        <!-- 4 Key Highlights -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 mt-4">
+          <div class="bg-white rounded-xl p-3 border border-rose-100">
+            <p class="text-sm font-bold text-rose-700 mb-0.5">คุ้มครอง 50 โรคร้าย + เสียชีวิต</p>
+            <p class="text-sm text-gray-600 leading-relaxed">ระยะเริ่มต้น 5 โรค + ระยะรุนแรง 45 โรค ที่พบบ่อยในไทย</p>
+          </div>
+          <div class="bg-white rounded-xl p-3 border border-rose-100">
+            <p class="text-sm font-bold text-rose-700 mb-0.5">ระยะเริ่มต้นรับก่อน 20%</p>
+            <p class="text-sm text-gray-600 leading-relaxed">และรับอีก 80% เมื่อเข้าสู่ระยะรุนแรง หรือเสียชีวิต</p>
+          </div>
+          <div class="bg-white rounded-xl p-3 border border-rose-100">
+            <p class="text-sm font-bold text-rose-700 mb-0.5">เจอรุนแรงรับเต็ม 100%</p>
+            <p class="text-sm text-gray-600 leading-relaxed">หากตรวจพบครั้งแรกว่าเป็น 1 ใน 45 โรคระยะรุนแรง</p>
+          </div>
+          <div class="bg-white rounded-xl p-3 border border-rose-100">
+            <p class="text-sm font-bold text-rose-700 mb-0.5">ดูแลยาวถึงอายุ 85 ปี</p>
+            <p class="text-sm text-gray-600 leading-relaxed">อายุรับประกัน 16–65 ปี ต่ออายุสูงสุด 84 ปี ทุนขั้นต่ำ 1 แสน</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Payout Logic & Interactive Sum Assured Preview -->
+      <div class="p-5 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <p class="text-xs sm:text-sm font-bold text-station-dark flex items-center gap-1.5">
+            <i data-lucide="git-branch" class="w-4 h-4 text-rose-600"></i>
+            <span>เงื่อนไขการจ่ายผลประโยชน์ (เลือกทุนเพื่อดูตัวอย่างเงินก้อน)</span>
+          </p>
+          <div id="ciSumSelector" class="inline-flex flex-wrap gap-1.5" role="group" aria-label="เลือกทุนประกันภัยตัวอย่าง">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+
+        <!-- 2 Cases Visual Flow -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-3.5 mb-5">
+          <!-- Case 1 -->
+          <div class="rounded-2xl border border-amber-200/90 bg-amber-50/40 p-4">
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="inline-flex items-center gap-1 text-xs font-bold px-2.5 py-0.5 rounded-full bg-amber-500 text-white">
+                กรณีที่ 1: พบระยะเริ่มต้น → ลุกลามภายหลัง
+              </span>
+              <span class="text-xs font-semibold text-amber-800">รวมรับ 100%</span>
+            </div>
+            <div class="grid grid-cols-3 gap-2 items-center text-center">
+              <div class="bg-white rounded-xl p-2.5 border border-amber-200/80">
+                <p class="text-xs text-gray-500">ระยะเริ่มต้น (1 ใน 5 โรค)</p>
+                <p class="text-base font-bold text-amber-600">จ่าย 20%</p>
+                <p id="ciCase1Early" class="text-xs font-semibold text-gray-800 mt-0.5">200,000 บ.</p>
+              </div>
+              <div class="bg-white rounded-xl p-2.5 border border-emerald-200/80">
+                <p class="text-xs text-gray-500">ต่อมารุนแรง / เสียชีวิต</p>
+                <p class="text-base font-bold text-emerald-700">จ่ายอีก 80%</p>
+                <p id="ciCase1Late" class="text-xs font-semibold text-gray-800 mt-0.5">800,000 บ.</p>
+              </div>
+              <div class="bg-station-dark text-white rounded-xl p-2.5">
+                <p class="text-xs text-orange-100">รวมผลประโยชน์</p>
+                <p class="text-base font-bold text-amber-300">100%</p>
+                <p id="ciCase1Total" class="text-xs font-semibold mt-0.5">1,000,000 บ.</p>
+              </div>
+            </div>
+            <p class="text-xs text-gray-600 mt-2.5 leading-relaxed">
+              เมื่อวินิจฉัยพบ 1 ใน 5 โรคร้ายแรงระยะเริ่มต้น รับก่อน 20% และหากต่อมาตรวจพบ 1 ใน 45 โรคร้ายระยะรุนแรงหรือเสียชีวิต รับส่วนที่เหลืออีก 80%
+            </p>
+          </div>
+
+          <!-- Case 2 -->
+          <div class="rounded-2xl border border-rose-200/90 bg-rose-50/40 p-4 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="inline-flex items-center gap-1 text-xs font-bold px-2.5 py-0.5 rounded-full bg-rose-600 text-white">
+                  กรณีที่ 2: ตรวจพบระยะรุนแรงครั้งแรก
+                </span>
+                <span class="text-xs font-semibold text-rose-800">รับก้อนเดียวจบ</span>
+              </div>
+              <div class="bg-white rounded-xl p-3.5 border border-rose-200/80 flex items-center justify-between gap-3">
+                <div>
+                  <p class="text-xs text-gray-600">เมื่อวินิจฉัยพบ 1 ใน 45 โรคร้ายแรงระยะรุนแรง หรือเสียชีวิต</p>
+                  <p class="text-sm font-bold text-rose-700 mt-0.5">รับเงินก้อน 100% ของทุนประกันภัยทันที</p>
+                </div>
+                <div class="text-right shrink-0">
+                  <p class="text-xl font-bold text-rose-600">100%</p>
+                  <p id="ciCase2Total" class="text-sm font-bold text-gray-900">1,000,000 บ.</p>
+                </div>
+              </div>
+            </div>
+            <p class="text-xs text-gray-600 mt-2.5 leading-relaxed">
+              นำเงินก้อนไปใช้รักษา ชดเชยรายได้ที่หยุดพักงาน หรือเดินทางไปรักษาที่ต่างประเทศได้อิสระ
+            </p>
+          </div>
+        </div>
+
+        <!-- Accordions for CI 50 -->
+        <div class="space-y-2.5">
+          <!-- Accordion 1: Full 50 Diseases List with Search -->
+          <div class="border border-gray-200/90 rounded-2xl overflow-hidden bg-white">
+            <button
+              type="button"
+              data-acc="ci-diseases"
+              aria-expanded="false"
+              class="w-full flex items-center justify-between gap-3 px-4 py-3.5 text-left hover:bg-gray-50 transition"
+            >
+              <span class="flex items-center gap-2 text-sm sm:text-base font-bold text-gray-900">
+                <i data-lucide="clipboard-list" class="w-4 h-4 text-rose-600 shrink-0"></i>
+                <span>รายชื่อโรคที่คุ้มครองครบทั้ง 50 โรคร้ายแรง (ระยะเริ่มต้น 5 + ระยะรุนแรง 45)</span>
+              </span>
+              <i data-lucide="chevron-down" data-acc-icon="ci-diseases" class="w-4 h-4 text-gray-500 transition-transform duration-200 shrink-0"></i>
+            </button>
+            <div data-acc-panel="ci-diseases" class="accordion-content">
+              <div class="accordion-inner">
+                <div class="px-4 pb-4 pt-3 border-t border-gray-100 space-y-4">
+                  <!-- Search disease -->
+                  <div class="relative">
+                    <i data-lucide="search" class="w-4 h-4 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                    <input
+                      id="diseaseSearchInput"
+                      type="text"
+                      placeholder="พิมพ์ค้นหาชื่อโรค เช่น มะเร็ง, หัวใจ, สมอง, ไต, อัลไซเมอร์..."
+                      class="w-full pl-9 pr-8 py-2 text-xs sm:text-sm bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-rose-500/20 focus:border-rose-500 transition"
+                    />
+                    <button
+                      id="clearDiseaseSearchBtn"
+                      type="button"
+                      class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 p-0.5"
+                      aria-label="ล้างคำค้นหาโรค"
+                    >
+                      <i data-lucide="x" class="w-4 h-4"></i>
+                    </button>
+                  </div>
+
+                  <div id="ciDiseasesListWrap" class="space-y-4">
+                    <!-- Rendered by JS -->
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Accordion 2: Underwriting Conditions & Sample Annual Premiums -->
+          <div class="border border-gray-200/90 rounded-2xl overflow-hidden bg-white">
+            <button
+              type="button"
+              data-acc="ci-premium"
+              aria-expanded="false"
+              class="w-full flex items-center justify-between gap-3 px-4 py-3.5 text-left hover:bg-gray-50 transition"
+            >
+              <span class="flex items-center gap-2 text-sm sm:text-base font-bold text-gray-900">
+                <i data-lucide="calculator" class="w-4 h-4 text-station-teal shrink-0"></i>
+                <span>เงื่อนไขการรับประกัน &amp; ตัวอย่างเบี้ยรายปี (ต่อทุน 1,000,000 บาท)</span>
+              </span>
+              <i data-lucide="chevron-down" data-acc-icon="ci-premium" class="w-4 h-4 text-gray-500 transition-transform duration-200 shrink-0"></i>
+            </button>
+            <div data-acc-panel="ci-premium" class="accordion-content">
+              <div class="accordion-inner">
+                <div class="px-4 pb-4 pt-3 border-t border-gray-100 space-y-4">
+                  <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                    <div class="bg-station-cream rounded-xl p-3 border border-gray-200/70">
+                      <p class="text-xs text-gray-500">อายุรับประกันภัย</p>
+                      <p class="text-sm font-bold text-station-dark">16 – 65 ปี</p>
+                      <p class="text-xs text-gray-500">ต่ออายุได้สูงสุดถึงอายุ 84 ปี</p>
+                    </div>
+                    <div class="bg-station-cream rounded-xl p-3 border border-gray-200/70">
+                      <p class="text-xs text-gray-500">ระยะเวลาคุ้มครอง</p>
+                      <p class="text-sm font-bold text-station-dark">ถึงอายุ 85 ปี</p>
+                      <p class="text-xs text-gray-500">หรือไม่เกินระยะเวลากรมธรรม์หลัก</p>
+                    </div>
+                    <div class="bg-station-cream rounded-xl p-3 border border-gray-200/70">
+                      <p class="text-xs text-gray-500">ทุนประกันภัยขั้นต่ำ</p>
+                      <p class="text-sm font-bold text-station-dark">100,000 บาท</p>
+                      <p class="text-xs text-gray-500">ลดหย่อนภาษีได้ตามเกณฑ์กฎหมาย</p>
+                    </div>
+                  </div>
+
+                  <div class="border border-gray-200 rounded-xl overflow-hidden">
+                    <div class="bg-station-orange text-white text-sm font-semibold grid grid-cols-3 text-center">
+                      <div class="py-2.5 px-3 border-r border-white/20">อายุ (ปี)</div>
+                      <div class="py-2.5 px-3 border-r border-white/20">ชาย (บาท/ปี)</div>
+                      <div class="py-2.5 px-3">หญิง (บาท/ปี)</div>
+                    </div>
+                    <div class="divide-y divide-gray-200 text-sm sm:text-base text-center">
+                      <div class="grid grid-cols-3 bg-white">
+                        <div class="py-2.5 font-semibold text-gray-700 border-r border-gray-100">20</div>
+                        <div class="py-2.5 font-bold text-station-dark border-r border-gray-100">1,880</div>
+                        <div class="py-2.5 font-bold text-station-dark">1,080</div>
+                      </div>
+                      <div class="grid grid-cols-3 bg-gray-50/70">
+                        <div class="py-2.5 font-semibold text-gray-700 border-r border-gray-100">30</div>
+                        <div class="py-2.5 font-bold text-station-dark border-r border-gray-100">2,480</div>
+                        <div class="py-2.5 font-bold text-station-dark">1,850</div>
+                      </div>
+                      <div class="grid grid-cols-3 bg-white">
+                        <div class="py-2.5 font-semibold text-gray-700 border-r border-gray-100">40</div>
+                        <div class="py-2.5 font-bold text-station-dark border-r border-gray-100">4,980</div>
+                        <div class="py-2.5 font-bold text-station-dark">4,580</div>
+                      </div>
+                      <div class="grid grid-cols-3 bg-gray-50/70">
+                        <div class="py-2.5 font-semibold text-gray-700 border-r border-gray-100">50</div>
+                        <div class="py-2.5 font-bold text-station-dark border-r border-gray-100">10,910</div>
+                        <div class="py-2.5 font-bold text-station-dark">9,030</div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <p class="text-xs text-gray-500 leading-relaxed">
+                    หมายเหตุ: ตัวอย่างเบี้ยประกันภัยรายปี (ปีแรก) เฉพาะสัญญาเพิ่มเติม ซีไอ 50 ต่อทุนประกันภัย 1,000,000 บาท (ยังไม่รวมเบี้ยสัญญาหลัก) • เบี้ยปรับตามอายุที่เพิ่มขึ้น และสามารถนำไปลดหย่อนภาษีเงินได้บุคคลธรรมดาตามเกณฑ์กฎหมาย
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CTA Row for CI 50 -->
+        <div class="mt-5 pt-4 border-t border-gray-100 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+          <p class="text-xs text-gray-500">
+            อยากแนบ CI 50 คู่กับประกันสุขภาพเหมาจ่าย หรือเช็คเบี้ยตามอายุและทุนที่ต้องการ?
+          </p>
+          <a
+            id="ciLineBtn"
+            href="https://line.me/R/ti/p/@khonklang"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center gap-2 bg-station-line hover:bg-green-600 text-white text-xs sm:text-sm font-semibold px-5 py-2.5 rounded-xl transition shadow-sm shrink-0"
+          >
+            <i data-lucide="message-circle" class="w-4 h-4"></i>
+            <span id="ciLineBtnText">สอบถาม ซีไอ 50 (ทุน 1,000,000 บ.) ทาง LINE</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Soft-Sell Contact Footer -->
+    <section class="bg-white rounded-3xl border border-gray-200/90 p-5 sm:p-6 shadow-sm">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="space-y-1">
+          <span class="inline-flex items-center gap-1 text-xs font-semibold text-station-orange bg-station-orangeSoft px-2.5 py-0.5 rounded-full">
+            <i data-lucide="compass" class="w-3 h-3"></i>
+            ปรึกษาฟรี ไม่มีค่าใช้จ่าย
+          </span>
+          <h3 class="text-base sm:text-lg font-bold text-station-dark">ให้ โจ &amp; โป่ง ช่วยคำนวณเบี้ยจริงหรือเทียบกับกรมธรรม์เดิมได้ครับ</h3>
+          <p class="text-xs sm:text-sm text-gray-600 leading-relaxed">
+            แจ้งอายุ เพศ และงบประมาณที่สบายใจ ทาง LINE ได้เลยครับ ส่งสรุปให้ดูแบบเข้าใจง่าย ไม่ยัดเยียด
+          </p>
+        </div>
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 shrink-0">
+          <a
+            href="https://line.me/R/ti/p/@khonklang"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center gap-2 bg-station-line hover:bg-green-600 text-white text-sm font-semibold px-5 py-2.5 rounded-xl transition shadow-sm"
+          >
+            <i data-lucide="message-circle" class="w-4 h-4"></i>
+            <span>ทัก LINE @khonklang</span>
+          </a>
+          <button
+            id="copyLineBtn"
+            type="button"
+            class="inline-flex items-center justify-center gap-1.5 bg-gray-100 hover:bg-gray-200 text-gray-700 text-sm font-medium px-4 py-2.5 rounded-xl transition"
+          >
+            <i data-lucide="copy" class="w-4 h-4"></i>
+            <span>คัดลอกไอดี</span>
+          </button>
+        </div>
+      </div>
+      <div class="mt-4 pt-4 border-t border-gray-100 flex flex-wrap items-center justify-between gap-2 text-xs text-gray-500">
+        <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
+          <span class="inline-flex items-center gap-1">
+            <i data-lucide="phone" class="w-3.5 h-3.5 text-station-teal"></i>
+            082-839-7898 / 098-278-9153
+          </span>
+          <span class="inline-flex items-center gap-1">
+            <i data-lucide="badge-check" class="w-3.5 h-3.5 text-station-teal"></i>
+            ที่ปรึกษาดูแลกรมธรรม์: โจ &amp; โป่ง — คนกลาง Station
+          </span>
+        </div>
+        <span>เอกสารนี้มิใช่ส่วนหนึ่งของสัญญาประกันภัย ข้อกำหนดและเงื่อนไขยึดตามกรมธรรม์</span>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating LINE OA Button -->
+  <a
+    href="https://line.me/R/ti/p/@khonklang"
+    target="_blank"
+    rel="noopener noreferrer"
+    class="fixed bottom-4 right-4 z-40 inline-flex items-center gap-2 bg-station-line hover:bg-green-600 active:scale-95 text-white font-semibold text-sm px-4 py-3 rounded-full shadow-lg hover:shadow-xl transition"
+    aria-label="ทัก LINE OA @khonklang"
+  >
+    <i data-lucide="message-circle" class="w-5 h-5"></i>
+    <span>ทัก LINE @khonklang</span>
+  </a>
+
+  <!-- Full 6-Package Comparison Modal (Precious Protection) -->
+  <div
+    id="matrixModal"
+    class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/50 backdrop-blur-[2px]"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="matrixModalTitle"
+  >
+    <div class="bg-white w-full sm:max-w-6xl max-h-[90vh] rounded-t-3xl sm:rounded-2xl shadow-2xl flex flex-col overflow-hidden animate-fade">
+      <div class="px-5 py-4 border-b border-gray-200 flex items-center justify-between gap-3 bg-station-cream">
+        <div>
+          <h2 id="matrixModalTitle" class="text-base sm:text-lg font-bold text-station-dark">เปรียบเทียบครบทั้ง 6 แพ็กเกจ — เอฟดับบลิวดี พรีเชียส โพรเทคชัน</h2>
+          <p class="text-xs text-gray-500">ตัวเลขผลประโยชน์สูงสุดต่อปีกรมธรรม์ (หน่วย: บาท) ตรงตามเอกสารฉบับปรับปรุงใหม่ มีนาคม 2568</p>
+        </div>
+        <button
+          id="closeMatrixModalBtn"
+          type="button"
+          class="w-9 h-9 rounded-full bg-white border border-gray-200 flex items-center justify-center text-gray-600 hover:bg-gray-100 transition shrink-0"
+          aria-label="ปิดตารางเปรียบเทียบ"
+        >
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="overflow-auto p-4 flex-1">
+        <div id="matrixTableWrap" class="min-w-[780px]">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+      <div class="px-5 py-3 border-t border-gray-100 bg-gray-50 flex flex-wrap items-center justify-between gap-2">
+        <span class="text-xs text-gray-500">เลื่อนซ้าย-ขวาได้บนมือถือ • คลิกสอบถามเบี้ยจริงได้ทันที</span>
+        <a
+          href="https://line.me/R/ti/p/@khonklang"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-1.5 bg-station-line hover:bg-green-600 text-white text-xs sm:text-sm font-semibold px-4 py-2 rounded-xl transition"
+        >
+          <i data-lucide="message-circle" class="w-4 h-4"></i>
+          <span>สอบถามเบี้ยจริงทาง LINE @khonklang</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div
+    id="toast"
+    class="hidden fixed top-5 left-1/2 -translate-x-1/2 z-[60] bg-gray-900 text-white text-xs sm:text-sm font-medium px-4 py-2.5 rounded-full shadow-lg flex items-center gap-2"
+    role="status"
+    aria-live="polite"
+  >
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-green-400"></i>
+    <span id="toastText">คัดลอกไอดี LINE เรียบร้อยแล้ว</span>
+  </div>
+
+  <script>
+    const LINE_OA_URL = 'https://line.me/R/ti/p/@khonklang';
+
+    const TOP_TABS = [
+      { id: 'all', label: 'ทั้งหมด (2 แบบ)', icon: 'layout-grid' },
+      { id: 'health', label: 'สุขภาพเหมาจ่าย: พรีเชียส โพรเทคชัน', icon: 'heart-pulse' },
+      { id: 'ci', label: 'โรคร้ายแรง: ซีไอ 50', icon: 'shield-alert' },
+    ];
+
+    // =========================================================================
+    // GROUNDED DATA 1: FWD PRECIOUS PROTECTION (ฉบับปรับปรุงใหม่ มีนาคม 2568)
+    // =========================================================================
+    const PP_PACKAGES = [
+      {
+        id: 'bronze',
+        name: 'แพ็กเกจบรอนซ์',
+        shortName: 'บรอนซ์',
+        limit: '1 ล้านบาท',
+        limitShort: '1 ล้าน',
+        area: 'ประเทศไทย',
+        hasWorldwide: false,
+        entryAge: '1 เดือน 1 วัน – 75 ปี',
+        room: '2,500',
+        opd: '3,000',
+        ciLumpSum: '-',
+        ciExtraRoom: '-',
+        dentalEye: '-',
+        checkupVaccine: '-',
+        altMed: '-',
+        psych: '-',
+        maternity: '-',
+        deduct1_5: '15,000 / 30,000',
+        deduct6_10: 'ไม่มี / 30,000',
+        deduct11plus: 'ไม่มี / 30,000',
+        premiums: {
+          no: {
+            th: {
+              m: { 20: '19,398', 30: '20,101', 40: '23,289', 50: '28,507' },
+              f: { 20: '19,273', 30: '19,934', 40: '23,052', 50: '28,155' },
+            },
+          },
+          yes: {
+            th: {
+              m: { 20: '9,611', 30: '8,316', 40: '11,572', 50: '16,220' },
+              f: { 20: '9,486', 30: '8,149', 40: '11,335', 50: '15,868' },
+            },
+          },
+        },
+      },
+      {
+        id: 'silver',
+        name: 'แพ็กเกจซิลเวอร์',
+        shortName: 'ซิลเวอร์',
+        limit: '3 ล้านบาท',
+        limitShort: '3 ล้าน',
+        area: 'ประเทศไทย',
+        hasWorldwide: false,
+        entryAge: '1 เดือน 1 วัน – 75 ปี',
+        room: '4,000',
+        opd: '5,000',
+        ciLumpSum: '-',
+        ciExtraRoom: '-',
+        dentalEye: '-',
+        checkupVaccine: '-',
+        altMed: '-',
+        psych: '-',
+        maternity: '-',
+        deduct1_5: '15,000 / 30,000',
+        deduct6_10: 'ไม่มี / 30,000',
+        deduct11plus: 'ไม่มี / 30,000',
+        premiums: {
+          no: {
+            th: {
+              m: { 20: '26,884', 30: '29,134', 40: '31,214', 50: '42,167' },
+              f: { 20: '26,759', 30: '28,967', 40: '30,977', 50: '41,815' },
+            },
+          },
+          yes: {
+            th: {
+              m: { 20: '12,469', 30: '11,338', 40: '14,723', 50: '22,324' },
+              f: { 20: '12,344', 30: '11,171', 40: '14,486', 50: '21,972' },
+            },
+          },
+        },
+      },
+      {
+        id: 'gold',
+        name: 'แพ็กเกจโกลด์',
+        shortName: 'โกลด์',
+        limit: '6 ล้านบาท',
+        limitShort: '6 ล้าน',
+        area: 'ประเทศไทย',
+        hasWorldwide: false,
+        entryAge: '1 เดือน 1 วัน – 75 ปี',
+        room: '6,000',
+        opd: '10,000',
+        ciLumpSum: '50,000',
+        ciExtraRoom: '6,000',
+        dentalEye: '-',
+        checkupVaccine: '-',
+        altMed: '-',
+        psych: '-',
+        maternity: '-',
+        deduct1_5: '25,000 / 50,000',
+        deduct6_10: 'ไม่มี / 50,000',
+        deduct11plus: 'ไม่มี / 50,000',
+        premiums: {
+          no: {
+            th: {
+              m: { 20: '31,122', 30: '33,268', 40: '35,832', 50: '47,186' },
+              f: { 20: '30,997', 30: '33,101', 40: '35,595', 50: '46,834' },
+            },
+          },
+          yes: {
+            th: {
+              m: { 20: '14,178', 30: '13,333', 40: '15,473', 50: '25,787' },
+              f: { 20: '14,053', 30: '13,166', 40: '15,236', 50: '25,435' },
+            },
+          },
+        },
+      },
+      {
+        id: 'platinum',
+        name: 'แพ็กเกจแพลทินัม',
+        shortName: 'แพลทินัม',
+        limit: '12 ล้านบาท',
+        limitShort: '12 ล้าน',
+        area: 'ประเทศไทย',
+        hasWorldwide: false,
+        entryAge: '1 เดือน 1 วัน – 75 ปี',
+        room: '8,000',
+        opd: '18,000',
+        ciLumpSum: '50,000',
+        ciExtraRoom: '8,000',
+        dentalEye: '-',
+        checkupVaccine: '-',
+        altMed: '5,000',
+        psych: '-',
+        maternity: '-',
+        deduct1_5: 'ไม่มี / 25,000 / 50,000',
+        deduct6_10: 'ไม่มี / 50,000',
+        deduct11plus: 'ไม่มี / 50,000',
+        premiums: {
+          no: {
+            th: {
+              m: { 20: '37,381', 30: '38,860', 40: '46,373', 50: '58,931' },
+              f: { 20: '37,256', 30: '38,693', 40: '46,136', 50: '58,579' },
+            },
+          },
+          yes: {
+            th: {
+              m: { 20: '16,620', 30: '14,000', 40: '19,624', 50: '30,854' },
+              f: { 20: '16,495', 30: '13,833', 40: '19,387', 50: '30,502' },
+            },
+          },
+        },
+      },
+      {
+        id: 'sapphire',
+        name: 'แพ็กเกจแซฟไฟร์',
+        shortName: 'แซฟไฟร์',
+        limit: '40 ล้านบาท',
+        limitShort: '40 ล้าน',
+        area: 'ประเทศไทย / ทั่วโลก',
+        hasWorldwide: true,
+        entryAge: '11 – 75 ปี',
+        room: '12,000',
+        opd: '60,000',
+        ciLumpSum: '100,000',
+        ciExtraRoom: '12,000',
+        dentalEye: '6,000',
+        checkupVaccine: '6,000',
+        altMed: '10,000',
+        psych: '100,000',
+        maternity: '100,000',
+        deduct1_5: '-',
+        deduct6_10: '-',
+        deduct11plus: 'ไม่มี / 100,000',
+        premiums: {
+          no: {
+            th: {
+              m: { 20: '58,466', 30: '64,444', 40: '68,317', 50: '87,855' },
+              f: { 20: '58,341', 30: '64,277', 40: '68,080', 50: '87,503' },
+            },
+            ww: {
+              m: { 20: '68,459', 30: '74,825', 40: '80,603', 50: '105,190' },
+              f: { 20: '68,334', 30: '74,658', 40: '80,366', 50: '104,838' },
+            },
+          },
+          yes: {
+            th: {
+              m: { 20: '37,529', 30: '38,311', 40: '40,527', 50: '57,901' },
+              f: { 20: '37,404', 30: '38,144', 40: '40,290', 50: '57,549' },
+            },
+            ww: {
+              m: { 20: '43,147', 30: '42,810', 40: '48,708', 50: '69,550' },
+              f: { 20: '43,022', 30: '42,643', 40: '48,471', 50: '69,198' },
+            },
+          },
+        },
+      },
+      {
+        id: 'diamond',
+        name: 'แพ็กเกจไดมอนด์',
+        shortName: 'ไดมอนด์',
+        limit: '100 ล้านบาท',
+        limitShort: '100 ล้าน',
+        area: 'ประเทศไทย / ทั่วโลก',
+        hasWorldwide: true,
+        entryAge: '11 – 75 ปี',
+        room: '25,000',
+        opd: 'จ่ายตามจริง',
+        ciLumpSum: '100,000',
+        ciExtraRoom: '25,000',
+        dentalEye: '15,000',
+        checkupVaccine: '15,000',
+        altMed: '20,000',
+        psych: '200,000',
+        maternity: '200,000',
+        deduct1_5: '-',
+        deduct6_10: '-',
+        deduct11plus: 'ไม่มี / 100,000',
+        premiums: {
+          no: {
+            th: {
+              m: { 20: '93,354', 30: '108,243', 40: '127,978', 50: '151,279' },
+              f: { 20: '93,229', 30: '108,076', 40: '127,741', 50: '150,927' },
+            },
+            ww: {
+              m: { 20: '108,382', 30: '125,250', 40: '151,167', 50: '180,521' },
+              f: { 20: '108,257', 30: '125,083', 40: '150,930', 50: '180,169' },
+            },
+          },
+          yes: {
+            th: {
+              m: { 20: '56,516', 30: '58,715', 40: '66,761', 50: '92,909' },
+              f: { 20: '56,391', 30: '58,548', 40: '66,524', 50: '92,557' },
+            },
+            ww: {
+              m: { 20: '63,056', 30: '64,174', 40: '76,318', 50: '110,115' },
+              f: { 20: '62,931', 30: '64,007', 40: '76,081', 50: '109,763' },
+            },
+          },
+        },
+      },
+    ];
+
+    const PP_BENEFIT_GROUPS = [
+      {
+        title: 'ผลประโยชน์กรณีผู้ป่วยใน (IPD)',
+        items: [
+          { no: '1', label: 'ค่าห้อง และค่าอาหาร ค่าบริการใน รพ. (ต่อวัน) (สูงสุด 365 วัน)', getVal: (p) => `${p.room} บาท/วัน` },
+          { no: '1 (ICU)', label: 'ค่าห้อง ค่าอาหาร ค่าบริการใน รพ. กรณีห้องผู้ป่วยวิกฤติ (ICU) (สูงสุด 180 วัน)', getVal: () => 'จ่ายตามจริง' },
+          { no: '2', label: 'ค่าบริการทางการแพทย์เพื่อตรวจวินิจฉัย/บำบัดรักษา โลหิต การพยาบาล ค่ายา สารอาหารทางหลอดเลือด เวชภัณฑ์ (ค่ายากลับบ้าน สูงสุด 14 วัน)', getVal: () => 'จ่ายตามจริง' },
+          { no: '3', label: 'ค่าผู้ประกอบวิชาชีพเวชกรรม (แพทย์) ตรวจรักษา', getVal: () => 'จ่ายตามจริง' },
+          { no: '4', label: 'ค่ารักษาพยาบาลโดยการผ่าตัด (ศัลยกรรม) และหัตถการ (รวมผ่าแก้ไขเต้านม/องคชาตจากอุบัติเหตุหรือโรคร้ายแรง)', getVal: () => 'จ่ายตามจริง' },
+          { no: '5', label: 'ค่าผ่าตัดใหญ่ที่ไม่ต้องเข้าพักรักษาตัวเป็นผู้ป่วยใน (Day Surgery)', getVal: () => 'จ่ายตามจริง' },
+        ],
+      },
+      {
+        title: 'ผลประโยชน์กรณีไม่ต้องเข้าพักรักษาตัวเป็นผู้ป่วยใน',
+        items: [
+          { no: '6', label: 'ค่าตรวจวินิจฉัยที่เกี่ยวข้องโดยตรงภายใน 30 วันก่อนและหลังการเข้าพัก IPD หรือ OPD ต่อเนื่องภายใน 30 วันหลัง IPD', getVal: () => 'จ่ายตามจริง' },
+          { no: '7', label: 'ค่ารักษาพยาบาลการบาดเจ็บ กรณีผู้ป่วยนอก ภายใน 24 ชม. ของการเกิดอุบัติเหตุต่อครั้ง', getVal: () => 'จ่ายตามจริง' },
+          { no: '8', label: 'ค่าเวชศาสตร์ฟื้นฟู หลังการเข้าพักรักษาตัวเป็นผู้ป่วยใน (สูงสุด 30 วัน ต่อการเข้าพักครั้งใดครั้งหนึ่ง)', getVal: () => 'จ่ายตามจริง' },
+          { no: '9', label: 'ค่าบริการทางการแพทย์เพื่อการบำบัดรักษาโรคไตวายเรื้อรัง โดยการล้างไตผ่านทางเส้นเลือด', getVal: () => 'จ่ายตามจริง' },
+          { no: '10', label: 'ค่าบริการทางการแพทย์เพื่อการบำบัดรักษาโรคเนื้องอกหรือมะเร็ง โดยรังสีรักษา รังสีร่วมรักษา เวชศาสตร์นิวเคลียร์รักษา', getVal: () => 'จ่ายตามจริง' },
+          { no: '11', label: 'ค่าบริการทางการแพทย์เพื่อการบำบัดรักษาโรคมะเร็ง โดยเคมีบำบัด รวมถึง Targeted Therapy', getVal: () => 'จ่ายตามจริง' },
+          { no: '12', label: 'ค่าบริการรถพยาบาลฉุกเฉิน', getVal: () => 'จ่ายตามจริง' },
+          { no: '13', label: 'ค่ารักษาพยาบาล โดยการผ่าตัดเล็ก (Minor Surgery)', getVal: () => 'จ่ายตามจริง' },
+        ],
+      },
+      {
+        title: 'ผลประโยชน์เพิ่มเติมกรณีผู้ป่วยนอก (OPD) ต่อปีกรมธรรม์',
+        items: [
+          { no: '14', label: 'ค่ารักษาพยาบาลผู้ป่วยนอก และค่าปรึกษาแพทย์เพิ่มเติมสำหรับผู้เอาประกันภัยที่เป็นเด็ก (ก่อนอายุ 6 ปี ตรวจพัฒนาการ/โภชนาการ/ฟัน ชดเชย 80% รายการละ 1 ครั้ง/ปี)', getVal: (p) => (p.opd === 'จ่ายตามจริง' ? 'จ่ายตามจริง' : `${p.opd} บาท/ปี`) },
+        ],
+      },
+      {
+        title: 'ผลประโยชน์เพิ่มเติมกรณี 3 โรคร้ายแรง (และ 3 โรคร้ายแรงสำหรับเด็กก่อนอายุ 6 ปี)',
+        items: [
+          { no: '15', label: 'ค่าชดเชยกรณีป่วยด้วย 3 โรคร้ายแรง (มะเร็งระยะลุกลาม, กล้ามเนื้อหัวใจตายเฉียบพลัน, หลอดเลือดสมองแตก/อุดตัน) และ 3 โรคร้ายแรงเด็ก (สูงสุด 1 ครั้งตลอดชีพ, ไม่รวมในวงเงิน/ปี, รอคอย 90 วัน)', getVal: (p) => (p.ciLumpSum === '-' ? 'ไม่คุ้มครอง (-)' : `${p.ciLumpSum} บาท`) },
+          { no: '16', label: 'ค่าห้อง ค่าอาหาร ค่าบริการใน รพ. (ต่อวัน) เพิ่มเติมกรณี 3 โรคร้ายแรง (สูงสุด 365 วัน)', getVal: (p) => (p.ciExtraRoom === '-' ? 'ไม่คุ้มครอง (-)' : `+${p.ciExtraRoom} บาท/วัน (รวมเป็น 2 เท่า)`) },
+        ],
+      },
+      {
+        title: 'ผลประโยชน์เพิ่มเติมอื่นๆ (ต่อปีกรมธรรม์ • คุ้มครองในประเทศไทยเท่านั้น)',
+        items: [
+          { no: '17–18', label: 'ค่าตรวจรักษาทางทันตกรรม + ค่าดูแลและรักษาสายตา (รวมกัน • ค่าใช้จ่ายร่วม 20% บริษัทชดเชย 80%)', getVal: (p) => (p.dentalEye === '-' ? 'ไม่คุ้มครอง (-)' : `${p.dentalEye} บาท/ปี`) },
+          { no: '19–20', label: 'ค่าตรวจสุขภาพประจำปี (รอคอย 365 วัน) + ค่าฉีดวัคซีน (รอคอย 30 วัน) (รวมกัน)', getVal: (p) => (p.checkupVaccine === '-' ? 'ไม่คุ้มครอง (-)' : `${p.checkupVaccine} บาท/ปี`) },
+          { no: '21', label: 'ค่ารักษาโดยแพทย์ทางเลือก (ใน รพ. ตามคำแนะนำแพทย์ • รอคอย 120 วัน)', getVal: (p) => (p.altMed === '-' ? 'ไม่คุ้มครอง (-)' : `${p.altMed} บาท/ปี`) },
+          { no: '22', label: 'ค่ารักษาด้านจิตเวช (ใน รพ. ตามคำแนะนำแพทย์ • รอคอย 365 วัน)', getVal: (p) => (p.psych === '-' ? 'ไม่คุ้มครอง (-)' : `${p.psych} บาท/ปี`) },
+          { no: '23', label: 'ค่ารักษาพยาบาลสำหรับการตั้งครรภ์และคลอดบุตร จากการตั้งครรภ์ธรรมชาติ (สูงสุด 1 ครรภ์/ปี, อายุ 18–50 ปี, หลังมีผลบังคับ 365 วันและต่ออายุ)', getVal: (p) => (p.maternity === '-' ? 'ไม่คุ้มครอง (-)' : `${p.maternity} บาท/ปี`) },
+          { no: '24', label: 'ค่าใช้จ่ายกรณีเกิดภาวะแทรกซ้อนขณะตั้งครรภ์และหลังคลอดบุตร จากการตั้งครรภ์ธรรมชาติ (อายุ 18–50 ปี, หลังมีผลบังคับ 365 วันและต่ออายุ)', getVal: () => 'จ่ายตามจริง' },
+        ],
+      },
+    ];
+
+    // =========================================================================
+    // GROUNDED DATA 2: FWD CI 50 (รายชื่อครบ 50 โรค ตรงตามหน้า 3)
+    // =========================================================================
+    const CI_SUM_OPTIONS = [500000, 1000000, 2000000, 3000000];
+
+    const CI_EARLY_DISEASES = [
+      '1. โรคมะเร็งระยะไม่ลุกลาม',
+      '2. โรคหลอดเลือดหัวใจตีบที่รักษาด้วยการสวนหลอดเลือดหัวใจ',
+      '3. โรคหลอดเลือดสมองที่ต้องได้รับการผ่าตัดลอกหลอดเลือดแดงคาโรติด',
+      '4. โรคหลอดเลือดสมองโป่งพองที่รักษาโดยใช้ขดลวดผ่านสายสวนทางหลอดเลือด',
+      '5. โรคหลอดเลือดสมองที่ได้รับการรักษาโดยวิธีใส่สายสวนเส้นเลือดแดงบริเวณคอ',
+    ];
+
+    const CI_LATE_GROUPS = [
+      {
+        group: 'โรคเกี่ยวกับมะเร็ง (1 โรค)',
+        items: ['1. โรคมะเร็งระยะลุกลาม'],
+      },
+      {
+        group: 'โรคเกี่ยวกับหัวใจและหลอดเลือด (6 โรค)',
+        items: [
+          '2. กล้ามเนื้อหัวใจตายเฉียบพลันจากการขาดเลือด',
+          '3. การผ่าตัดเส้นเลือดเลี้ยงกล้ามเนื้อหัวใจ',
+          '4. การผ่าตัดลิ้นหัวใจโดยวิธีการเปิดหัวใจ',
+          '5. การผ่าตัดเส้นเลือดแดงใหญ่ เอออร์ต้า',
+          '6. โรคกล้ามเนื้อหัวใจ',
+          '7. โรคเส้นเลือดหัวใจตีบ',
+        ],
+      },
+      {
+        group: 'โรคเกี่ยวกับกล้ามเนื้อ กระดูกและข้อ (3 โรค)',
+        items: [
+          '8. ภาวะข้ออักเสบรูมาตอยด์ชนิดรุนแรง',
+          '9. โรคกล้ามเนื้อเสื่อม',
+          '10. การผ่าตัดกระดูกสันหลังคดที่ไม่ทราบสาเหตุ',
+        ],
+      },
+      {
+        group: 'โรคเกี่ยวกับระบบประสาทและสมอง (9 โรค)',
+        items: [
+          '11. โรคหลอดเลือดสมองแตกหรืออุดตัน',
+          '12. เนื้องอกในสมองชนิดที่ไม่ใช่มะเร็ง',
+          '13. สมองอักเสบจากเชื้อไวรัส',
+          '14. โรคเยื่อหุ้มสมองและไขสันหลังอักเสบจากเชื้อแบคทีเรีย',
+          '15. โรคของเซลล์ประสาทควบคุมการเคลื่อนไหว',
+          '16. โรคสมองเสื่อมชนิดอัลไซเมอร์',
+          '17. โรคพาร์กินสัน',
+          '18. โรคหลอดเลือดสมองโป่งพองที่ต้องรักษาโดยการผ่าตัด',
+          '19. โรคระบบประสาทมัลติเพิล สะเคลอโรสิส',
+        ],
+      },
+      {
+        group: 'โรคเกี่ยวกับอวัยวะสำคัญ (9 โรค)',
+        items: [
+          '20. การผ่าตัดเปลี่ยนอวัยวะหรือปลูกถ่ายไขกระดูก',
+          '21. ไตวายเรื้อรัง',
+          '22. ตับวาย',
+          '23. โรคหลอดลมปอดอุดกั้นเรื้อรังขั้นรุนแรง / โรคปอดระยะสุดท้าย',
+          '24. โรคไวรัสตับอักเสบขั้นรุนแรง',
+          '25. ไตอักเสบลูปูส จากโรคซิสเต็มมิค ลูปูส อิริเธมาโตซูส',
+          '26. ภาวะตับอ่อนอักเสบที่กลับเป็นซ้ำและเรื้อรัง',
+          '27. โรคถุงน้ำในไต',
+          '28. โรคลำไส้อักเสบเป็นแผลรุนแรง',
+        ],
+      },
+      {
+        group: 'อื่นๆ (17 โรค)',
+        items: [
+          '29. การสูญเสียการได้ยิน',
+          '30. การสูญเสียความสามารถในการพูด',
+          '31. แผลไหม้ฉกรรจ์',
+          '32. อัมพาตของกล้ามเนื้อแขนหรือขา',
+          '33. โรคโปลิโอ',
+          '34. การสูญเสียการดำรงชีพอย่างอิสระ',
+          '35. ตาบอด',
+          '36. การฉีกขาดของรากประสาทต้นแขน',
+          '37. โรคหนังแข็งชนิดลุกลาม',
+          '38. โรคเท้าช้าง',
+          '39. การทุพพลภาพถาวรสิ้นเชิง (ก่อนอายุครบ 70 ปีบริบูรณ์)',
+          '40. โรคโลหิตจางจากไขกระดูกไม่สร้างเม็ดโลหิต',
+          '41. โรคเนื้อเยื่อพังผืดอักเสบติดเชื้อและเป็นเนื้อตาย',
+          '42. โรคแรงดันในหลอดเลือดแดงปอดสูงแบบปฐมภูมิ',
+          '43. ภาวะโคม่า',
+          '44. การบาดเจ็บที่ศีรษะอย่างรุนแรง',
+          '45. ภาวะอะแพลลิก',
+        ],
+      },
+    ];
+
+    // =========================================================================
+    // APP STATE
+    // =========================================================================
+    const state = {
+      activeTab: 'all',
+      selectedPkgId: 'gold',
+      deductMode: 'no', // 'no' | 'yes'
+      areaMode: 'th',   // 'th' | 'ww'
+      ciSum: 1000000,
+      diseaseQuery: '',
+      openAccordions: new Set(),
+    };
+
+    const el = {
+      categoryTabs: document.getElementById('categoryTabs'),
+      sectionPrecious: document.getElementById('sectionPrecious'),
+      sectionCI50: document.getElementById('sectionCI50'),
+      ppPlanSelector: document.getElementById('ppPlanSelector'),
+      ppAreaBadge: document.getElementById('ppAreaBadge'),
+      ppSummaryBox: document.getElementById('ppSummaryBox'),
+      ppBenefitsTitle: document.getElementById('ppBenefitsTitle'),
+      ppBenefitsBody: document.getElementById('ppBenefitsBody'),
+      ppPremiumTitle: document.getElementById('ppPremiumTitle'),
+      ppAreaToggleWrap: document.getElementById('ppAreaToggleWrap'),
+      ppPremiumTableWrap: document.getElementById('ppPremiumTableWrap'),
+      ppLineBtn: document.getElementById('ppLineBtn'),
+      ppLineBtnText: document.getElementById('ppLineBtnText'),
+      ciSumSelector: document.getElementById('ciSumSelector'),
+      ciCase1Early: document.getElementById('ciCase1Early'),
+      ciCase1Late: document.getElementById('ciCase1Late'),
+      ciCase1Total: document.getElementById('ciCase1Total'),
+      ciCase2Total: document.getElementById('ciCase2Total'),
+      ciLineBtn: document.getElementById('ciLineBtn'),
+      ciLineBtnText: document.getElementById('ciLineBtnText'),
+      diseaseSearchInput: document.getElementById('diseaseSearchInput'),
+      clearDiseaseSearchBtn: document.getElementById('clearDiseaseSearchBtn'),
+      ciDiseasesListWrap: document.getElementById('ciDiseasesListWrap'),
+      openFullMatrixBtn: document.getElementById('openFullMatrixBtn'),
+      openFullMatrixCardBtn: document.getElementById('openFullMatrixCardBtn'),
+      matrixModal: document.getElementById('matrixModal'),
+      closeMatrixModalBtn: document.getElementById('closeMatrixModalBtn'),
+      matrixTableWrap: document.getElementById('matrixTableWrap'),
+      copyLineBtn: document.getElementById('copyLineBtn'),
+      toast: document.getElementById('toast'),
+      toastText: document.getElementById('toastText'),
+    };
+
+    let toastTimer = null;
+    function showToast(msg) {
+      el.toastText.textContent = msg;
+      el.toast.classList.remove('hidden');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.toast.classList.add('hidden'), 2400);
+    }
+
+    function fmtNum(n) {
+      return Number(n).toLocaleString('th-TH');
+    }
+
+    function getSelectedPkg() {
+      return PP_PACKAGES.find((p) => p.id === state.selectedPkgId) || PP_PACKAGES[2];
+    }
+
+    // Render Top Category Tabs
+    function renderTopTabs() {
+      el.categoryTabs.innerHTML = TOP_TABS.map((t) => {
+        const active = state.activeTab === t.id;
+        return `
+          <button
+            type="button"
+            role="tab"
+            aria-selected="${active}"
+            data-top-tab="${t.id}"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap shrink-0 border transition ${
+              active
+                ? 'bg-station-dark text-white border-station-dark shadow-sm'
+                : 'bg-white text-gray-700 border-gray-200 hover:border-station-teal/50 hover:bg-station-soft/60'
+            }"
+          >
+            <i data-lucide="${t.icon}" class="w-3.5 h-3.5"></i>
+            <span>${t.label}</span>
+          </button>
+        `;
+      }).join('');
+
+      el.sectionPrecious.classList.toggle('hidden', state.activeTab === 'ci');
+      el.sectionCI50.classList.toggle('hidden', state.activeTab === 'health');
+    }
+
+    // Render Precious Protection Package Selector & Details
+    function renderPrecious() {
+      const pkg = getSelectedPkg();
+      if (!pkg.hasWorldwide) {
+        state.areaMode = 'th';
+      }
+
+      el.ppAreaBadge.textContent = `อาณาเขต: ${pkg.area}`;
+
+      el.ppPlanSelector.innerHTML = PP_PACKAGES.map((p) => {
+        const active = p.id === pkg.id;
+        return `
+          <button
+            type="button"
+            role="tab"
+            aria-selected="${active}"
+            data-pkg-id="${p.id}"
+            class="rounded-2xl p-2.5 text-left border transition ${
+              active
+                ? 'bg-station-dark text-white border-station-dark shadow-md ring-2 ring-orange-200'
+                : 'bg-white text-gray-800 border-gray-200 hover:border-station-orange/60 hover:bg-orange-50/40'
+            }"
+          >
+            <p class="text-xs font-medium ${active ? 'text-orange-100' : 'text-gray-500'}">${p.shortName}</p>
+            <p class="text-base font-bold leading-tight mt-0.5">${p.limitShort}</p>
+            <p class="text-xs mt-1 ${active ? 'text-amber-300' : 'text-gray-500'}">ค่าห้อง ${p.room}</p>
+          </button>
+        `;
+      }).join('');
+
+      // Summary Box
+      const ciBadge =
+        pkg.ciLumpSum === '-'
+          ? '<span class="text-gray-400 font-medium">ไม่รวมในแพ็กเกจนี้</span>'
+          : `<span class="text-station-orange font-bold">${pkg.ciLumpSum} บ. + ค่าห้อง 2 เท่า</span>`;
+
+      const extraSummary =
+        pkg.dentalEye !== '-'
+          ? `ทันตกรรม+สายตา ${pkg.dentalEye} บ. • ตรวจสุขภาพ+วัคซีน ${pkg.checkupVaccine} บ. • จิตเวช ${pkg.psych} บ. • คลอดบุตร ${pkg.maternity} บ.`
+          : pkg.altMed !== '-'
+          ? `แพทย์ทางเลือก ${pkg.altMed} บ./ปี • ภาวะแทรกซ้อนตั้งครรภ์ จ่ายตามจริง`
+          : 'ภาวะแทรกซ้อนขณะตั้งครรภ์และหลังคลอดบุตร จ่ายตามจริง';
+
+      el.ppSummaryBox.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-gray-200/80">
+          <div>
+            <span class="text-xs font-semibold text-station-orange">แพ็กเกจที่เลือกอยู่</span>
+            <h3 class="text-lg sm:text-xl font-bold text-station-dark">${pkg.name} — วงเงิน ${pkg.limit}/ปี</h3>
+          </div>
+          <span class="text-xs font-medium px-3 py-1 rounded-full bg-white border border-gray-200 text-gray-700">
+            อายุรับประกัน: ${pkg.entryAge}
+          </span>
+        </div>
+
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 mb-3">
+          <div class="bg-white rounded-xl p-3 border border-gray-200/70">
+            <p class="text-xs text-gray-500">ค่าห้อง/อาหาร/บริการ <span class="whitespace-nowrap">(สูงสุด 365 วัน)</span></p>
+            <p class="text-base font-bold text-station-dark mt-0.5">${pkg.room} <span class="text-xs font-normal text-gray-500">บ./วัน</span></p>
+          </div>
+          <div class="bg-white rounded-xl p-3 border border-gray-200/70">
+            <p class="text-xs text-gray-500">ผู้ป่วยนอก OPD <span class="whitespace-nowrap">(ต่อปี)</span></p>
+            <p class="text-base font-bold text-station-dark mt-0.5">${pkg.opd === 'จ่ายตามจริง' ? 'จ่ายตามจริง' : `${pkg.opd} <span class="text-xs font-normal text-gray-500">บ./ปี</span>`}</p>
+          </div>
+          <div class="bg-white rounded-xl p-3 border border-gray-200/70">
+            <p class="text-xs text-gray-500">ICU • ผ่าตัด • ค่ายา • มะเร็ง</p>
+            <p class="text-base font-bold text-emerald-700 mt-0.5">จ่ายตามจริง</p>
+          </div>
+          <div class="bg-white rounded-xl p-3 border border-gray-200/70">
+            <p class="text-xs text-gray-500">พิเศษ 3 โรคร้ายแรง</p>
+            <p class="text-sm mt-0.5 leading-snug">${ciBadge}</p>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-gray-600 bg-white rounded-xl px-3.5 py-2.5 border border-gray-200/70">
+          <div><strong class="text-station-dark">เพิ่มเติม:</strong> ${extraSummary}</div>
+          <div class="shrink-0 text-xs text-gray-500">
+            Deductible <span class="whitespace-nowrap">(11 ปีขึ้นไป):</span> <strong class="text-gray-800">${pkg.deduct11plus}</strong>
+          </div>
+        </div>
+      `;
+
+      // Accordion 1: 24-Category Exact Benefits
+      el.ppBenefitsTitle.textContent = `ตารางความคุ้มครองครบทั้ง 24 หมวด (${pkg.name})`;
+      el.ppBenefitsBody.innerHTML =
+        PP_BENEFIT_GROUPS.map(
+          (g) => `
+        <div class="mt-3 first:mt-2">
+          <h4 class="text-sm font-bold text-station-dark bg-station-soft px-3 py-1.5 rounded-lg mb-1.5">${g.title}</h4>
+          <div class="divide-y divide-gray-100 border border-gray-100 rounded-xl overflow-hidden">
+            ${g.items
+              .map((item) => {
+                const val = item.getVal(pkg);
+                const isDash = val.includes('ไม่คุ้มครอง');
+                return `
+                  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 sm:gap-4 px-3 py-2 bg-white text-sm">
+                    <div class="flex items-start gap-2 text-gray-700">
+                      <span class="inline-block min-w-[3.4rem] text-xs font-bold text-center px-1.5 py-0.5 rounded bg-gray-100 text-gray-600 shrink-0 mt-0.5">หมวด ${item.no}</span>
+                      <span class="leading-relaxed">${item.label}</span>
+                    </div>
+                    <div class="sm:text-right shrink-0 pl-11 sm:pl-0 font-semibold ${
+                      isDash ? 'text-gray-400 font-normal' : val === 'จ่ายตามจริง' ? 'text-emerald-700' : 'text-station-dark'
+                    }">
+                      ${val}
+                    </div>
+                  </div>
+                `;
+              })
+              .join('')}
+          </div>
+        </div>
+      `
+        ).join('') +
+        `
+        <div class="mt-3 bg-station-cream rounded-xl p-3 border border-gray-200/70 text-xs">
+          <p class="font-bold text-station-dark mb-1">ความรับผิดส่วนแรก (Deductible) ต่อครั้ง — ${pkg.name} (สำหรับหมวด 1–6, 8–12, 16 และ 24)</p>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-gray-700">
+            <div>อายุ 1 เดือน 1 วัน – 5 ปี: <strong>${pkg.deduct1_5}</strong></div>
+            <div>อายุ 6 – 10 ปี: <strong>${pkg.deduct6_10}</strong></div>
+            <div>อายุ 11 ปีขึ้นไป: <strong>${pkg.deduct11plus}</strong></div>
+          </div>
+        </div>
+      `;
+
+      // Accordion 3: Premium Table
+      el.ppPremiumTitle.textContent = `ตัวอย่างเบี้ยประกันภัยรายปี (ปีแรก) — ${pkg.name}`;
+      el.ppAreaToggleWrap.classList.toggle('hidden', !pkg.hasWorldwide);
+
+      document.querySelectorAll('.pp-deduct-btn').forEach((btn) => {
+        const active = btn.dataset.deductMode === state.deductMode;
+        btn.className = `pp-deduct-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition ${
+          active ? 'bg-station-dark text-white shadow-sm' : 'text-gray-600 hover:text-gray-900'
+        }`;
+      });
+
+      document.querySelectorAll('.pp-area-btn').forEach((btn) => {
+        const active = btn.dataset.areaMode === state.areaMode;
+        btn.className = `pp-area-btn px-3 py-1 rounded-lg text-xs font-semibold transition ${
+          active ? 'bg-station-orange text-white shadow-sm' : 'text-orange-900 hover:bg-orange-100'
+        }`;
+      });
+
+      const areaKey = pkg.hasWorldwide ? state.areaMode : 'th';
+      const premData = pkg.premiums[state.deductMode][areaKey];
+      const areaLabel = areaKey === 'ww' ? 'ทั่วโลก' : 'ประเทศไทย';
+      const deductLabel = state.deductMode === 'yes' ? 'แบบมีความรับผิดส่วนแรก' : 'แบบไม่มีความรับผิดส่วนแรก';
+
+      el.ppPremiumTableWrap.innerHTML = `
+        <p class="text-xs text-gray-600 mb-2">
+          กำลังแสดง: <strong class="text-station-dark">${pkg.name}</strong> • ${deductLabel} • อาณาเขต${areaLabel}
+        </p>
+        <div class="border border-gray-200 rounded-xl overflow-hidden">
+          <div class="bg-station-dark text-white text-sm font-semibold grid grid-cols-3 text-center">
+            <div class="py-2.5 px-3 border-r border-white/15">อายุ (ปี)</div>
+            <div class="py-2.5 px-3 border-r border-white/15">เพศชาย (บาท/ปี)</div>
+            <div class="py-2.5 px-3">เพศหญิง (บาท/ปี)</div>
+          </div>
+          <div class="divide-y divide-gray-200 text-sm sm:text-base text-center">
+            ${[20, 30, 40, 50]
+              .map(
+                (age, idx) => `
+              <div class="grid grid-cols-3 ${idx % 2 === 0 ? 'bg-white' : 'bg-gray-50/70'}">
+                <div class="py-2.5 font-semibold text-gray-700 border-r border-gray-100">อายุ ${age}</div>
+                <div class="py-2.5 font-bold text-station-dark border-r border-gray-100">${premData.m[age]}</div>
+                <div class="py-2.5 font-bold text-station-dark">${premData.f[age]}</div>
+              </div>
+            `
+              )
+              .join('')}
+          </div>
+        </div>
+      `;
+
+      // Update LINE button with selected package
+      const msg = encodeURIComponent(
+        `สวัสดีครับ สนใจสอบถาม "เอฟดับบลิวดี พรีเชียส โพรเทคชัน" ${pkg.name} (วงเงิน ${pkg.limit}/ปี) จากหน้าเว็บคนกลาง Station`
+      );
+      el.ppLineBtn.href = `${LINE_OA_URL}?text=${msg}`;
+      el.ppLineBtnText.textContent = `สอบถาม${pkg.name} ทาง LINE @khonklang`;
+    }
+
+    // Render CI 50 Sum Selector & Diseases
+    function renderCI50() {
+      el.ciSumSelector.innerHTML = CI_SUM_OPTIONS.map((amt) => {
+        const active = state.ciSum === amt;
+        const label = amt >= 1000000 ? `${amt / 1000000} ล้าน` : `${amt / 1000} แสน`;
+        return `
+          <button
+            type="button"
+            data-ci-sum="${amt}"
+            class="px-3 py-1 rounded-full text-xs font-semibold border transition ${
+              active
+                ? 'bg-rose-600 text-white border-rose-600 shadow-sm'
+                : 'bg-white text-gray-700 border-gray-200 hover:border-rose-300 hover:bg-rose-50'
+            }"
+          >
+            ทุน ${label}
+          </button>
+        `;
+      }).join('');
+
+      const earlyAmt = state.ciSum * 0.2;
+      const lateAmt = state.ciSum * 0.8;
+      el.ciCase1Early.textContent = `${fmtNum(earlyAmt)} บ.`;
+      el.ciCase1Late.textContent = `${fmtNum(lateAmt)} บ.`;
+      el.ciCase1Total.textContent = `${fmtNum(state.ciSum)} บ.`;
+      el.ciCase2Total.textContent = `${fmtNum(state.ciSum)} บ.`;
+
+      const msg = encodeURIComponent(
+        `สวัสดีครับ สนใจสอบถาม "ประกันโรคร้าย ซีไอ 50" (ตัวอย่างทุน ${fmtNum(state.ciSum)} บาท) จากหน้าเว็บคนกลาง Station`
+      );
+      el.ciLineBtn.href = `${LINE_OA_URL}?text=${msg}`;
+      el.ciLineBtnText.textContent = `สอบถาม ซีไอ 50 (ทุน ${fmtNum(state.ciSum)} บ.) ทาง LINE`;
+    }
+
+    function renderDiseases() {
+      const q = state.diseaseQuery.trim().toLowerCase();
+      const filteredEarly = CI_EARLY_DISEASES.filter((d) => !q || d.toLowerCase().includes(q));
+      const filteredLateGroups = CI_LATE_GROUPS.map((g) => ({
+        group: g.group,
+        items: g.items.filter((d) => !q || d.toLowerCase().includes(q)),
+      })).filter((g) => g.items.length > 0);
+
+      if (filteredEarly.length === 0 && filteredLateGroups.length === 0) {
+        el.ciDiseasesListWrap.innerHTML = `
+          <div class="text-center py-6 text-xs text-gray-500 bg-gray-50 rounded-xl border border-dashed border-gray-200">
+            ไม่พบชื่อโรคที่ตรงกับ "${state.diseaseQuery}" ลองค้นหาด้วยคำสั้นๆ เช่น มะเร็ง, หัวใจ, สมอง, ไต
+          </div>
+        `;
+        return;
+      }
+
+      let html = '';
+      if (filteredEarly.length > 0) {
+        html += `
+          <div class="rounded-xl border border-amber-200 bg-amber-50/40 p-3.5">
+            <h4 class="text-xs font-bold text-amber-900 mb-2 flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+              ระยะเริ่มต้น (Early Stage) — 5 โรคร้ายแรง (จ่าย 20% ของทุนประกันภัย)
+            </h4>
+            <ul class="space-y-1 text-sm text-gray-800 leading-relaxed">
+              ${filteredEarly.map((d) => `<li>${d}</li>`).join('')}
+            </ul>
+          </div>
+        `;
+      }
+
+      if (filteredLateGroups.length > 0) {
+        html += `
+          <div class="rounded-xl border border-rose-200 bg-rose-50/30 p-3.5">
+            <h4 class="text-xs font-bold text-rose-900 mb-2.5 flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-rose-600"></span>
+              ระยะรุนแรง (Last Stage) — 45 โรคร้ายแรง (จ่าย 100% หรืออีก 80% หากเคยรับระยะเริ่มต้นแล้ว)
+            </h4>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+              ${filteredLateGroups
+                .map(
+                  (g) => `
+                <div class="bg-white rounded-xl p-3 border border-rose-100">
+                  <p class="text-sm font-bold text-rose-700 mb-1.5">${g.group}</p>
+                  <ul class="space-y-1 text-sm text-gray-700 leading-relaxed">
+                    ${g.items.map((d) => `<li>${d}</li>`).join('')}
+                  </ul>
+                </div>
+              `
+                )
+                .join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      el.ciDiseasesListWrap.innerHTML = html;
+    }
+
+    // Render Full 6-Package Comparison Matrix Modal
+    function renderMatrixModal() {
+      const matrixRows = [
+        { label: 'อาณาเขตความคุ้มครอง', fn: (p) => p.area },
+        { label: 'ผลประโยชน์สูงสุดต่อปี', fn: (p) => `<strong class="text-station-dark">${p.limit}</strong>` },
+        { label: 'อายุรับประกันภัย (สัญญาเพิ่มเติม)', fn: (p) => p.entryAge },
+        { label: 'หมวด 1: ค่าห้อง/อาหาร/บริการ (ต่อวัน, สูงสุด 365 วัน)', fn: (p) => `<strong>${p.room}</strong>` },
+        { label: 'หมวด 1–13: ICU, ผ่าตัด, ค่ายา, ล้างไต, เคมี/รังสี/Targeted Therapy, Day Surgery', fn: () => '<span class="text-emerald-700 font-semibold">จ่ายตามจริง</span>' },
+        { label: 'หมวด 14: ผู้ป่วยนอก OPD (ต่อปี)', fn: (p) => (p.opd === 'จ่ายตามจริง' ? '<span class="text-emerald-700 font-semibold">จ่ายตามจริง</span>' : `<strong>${p.opd}</strong>`) },
+        { label: 'หมวด 15: ค่าชดเชย 3 โรคร้ายแรง (1 ครั้งตลอดชีพ)', fn: (p) => p.ciLumpSum },
+        { label: 'หมวด 16: ค่าห้องเพิ่มเติม 3 โรคร้ายแรง (ต่อวัน)', fn: (p) => (p.ciExtraRoom === '-' ? '-' : `+${p.ciExtraRoom}`) },
+        { label: 'หมวด 17–18: ทันตกรรม + สายตา (ชดเชย 80%)', fn: (p) => p.dentalEye },
+        { label: 'หมวด 19–20: ตรวจสุขภาพประจำปี + ฉีดวัคซีน', fn: (p) => p.checkupVaccine },
+        { label: 'หมวด 21: แพทย์ทางเลือก', fn: (p) => p.altMed },
+        { label: 'หมวด 22: ค่ารักษาด้านจิตเวช', fn: (p) => p.psych },
+        { label: 'หมวด 23: ตั้งครรภ์และคลอดบุตร (ธรรมชาติ)', fn: (p) => p.maternity },
+        { label: 'หมวด 24: ภาวะแทรกซ้อนตั้งครรภ์และหลังคลอด', fn: () => '<span class="text-emerald-700 font-semibold">จ่ายตามจริง</span>' },
+        { label: 'Deductible (อายุ 11 ปีขึ้นไป)', fn: (p) => p.deduct11plus },
+      ];
+
+      el.matrixTableWrap.innerHTML = `
+        <div class="border border-gray-200 rounded-2xl overflow-hidden text-sm">
+          <div class="grid grid-cols-7 bg-station-dark text-white font-semibold text-center">
+            <div class="p-3 text-left border-r border-white/15">ความคุ้มครอง</div>
+            ${PP_PACKAGES.map((p) => `<div class="p-3 border-r last:border-r-0 border-white/15">${p.shortName}<div class="text-xs font-normal text-amber-300">${p.limitShort}</div></div>`).join('')}
+          </div>
+          ${matrixRows
+            .map(
+              (r, idx) => `
+            <div class="grid grid-cols-7 border-t border-gray-200 ${idx % 2 === 0 ? 'bg-white' : 'bg-gray-50/70'} items-center">
+              <div class="p-2.5 font-medium text-gray-700 border-r border-gray-200 leading-snug">${r.label}</div>
+              ${PP_PACKAGES.map((p) => `<div class="p-2.5 text-center border-r last:border-r-0 border-gray-200 text-gray-800">${r.fn(p)}</div>`).join('')}
+            </div>
+          `
+            )
+            .join('')}
+        </div>
+      `;
+    }
+
+    function openMatrixModal() {
+      renderMatrixModal();
+      el.matrixModal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+      lucide.createIcons();
+    }
+
+    function closeMatrixModal() {
+      el.matrixModal.classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    function toggleAccordion(accId) {
+      const panel = document.querySelector(`[data-acc-panel="${accId}"]`);
+      const icon = document.querySelector(`[data-acc-icon="${accId}"]`);
+      const btn = document.querySelector(`[data-acc="${accId}"]`);
+      if (!panel || !btn) return;
+      const isOpen = state.openAccordions.has(accId);
+      if (isOpen) {
+        state.openAccordions.delete(accId);
+        panel.classList.remove('open');
+        btn.setAttribute('aria-expanded', 'false');
+        if (icon) icon.classList.remove('rotate-180');
+      } else {
+        state.openAccordions.add(accId);
+        panel.classList.add('open');
+        btn.setAttribute('aria-expanded', 'true');
+        if (icon) icon.classList.add('rotate-180');
+      }
+    }
+
+    function copyText(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard
+          .writeText(text)
+          .then(() => showToast(`คัดลอกไอดี ${text} แล้ว`))
+          .catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(`คัดลอกไอดี ${text} แล้ว`);
+      } catch (err) {
+        showToast(`ไอดี LINE: ${text}`);
+      }
+      document.body.removeChild(ta);
+    }
+
+    // Event Listeners
+    el.categoryTabs.addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-top-tab]');
+      if (!btn) return;
+      state.activeTab = btn.dataset.topTab;
+      renderTopTabs();
+      lucide.createIcons();
+    });
+
+    el.ppPlanSelector.addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-pkg-id]');
+      if (!btn) return;
+      state.selectedPkgId = btn.dataset.pkgId;
+      renderPrecious();
+      lucide.createIcons();
+    });
+
+    document.addEventListener('click', (e) => {
+      const accBtn = e.target.closest('button[data-acc]');
+      if (accBtn) {
+        toggleAccordion(accBtn.dataset.acc);
+        return;
+      }
+
+      const deductBtn = e.target.closest('button[data-deduct-mode]');
+      if (deductBtn) {
+        state.deductMode = deductBtn.dataset.deductMode;
+        renderPrecious();
+        return;
+      }
+
+      const areaBtn = e.target.closest('button[data-area-mode]');
+      if (areaBtn) {
+        state.areaMode = areaBtn.dataset.areaMode;
+        renderPrecious();
+        return;
+      }
+
+      const sumBtn = e.target.closest('button[data-ci-sum]');
+      if (sumBtn) {
+        state.ciSum = Number(sumBtn.dataset.ciSum);
+        renderCI50();
+      }
+    });
+
+    el.diseaseSearchInput.addEventListener('input', (e) => {
+      state.diseaseQuery = e.target.value;
+      el.clearDiseaseSearchBtn.classList.toggle('hidden', !state.diseaseQuery);
+      renderDiseases();
+    });
+
+    el.clearDiseaseSearchBtn.addEventListener('click', () => {
+      state.diseaseQuery = '';
+      el.diseaseSearchInput.value = '';
+      el.clearDiseaseSearchBtn.classList.add('hidden');
+      renderDiseases();
+      el.diseaseSearchInput.focus();
+    });
+
+    el.openFullMatrixBtn.addEventListener('click', openMatrixModal);
+    el.openFullMatrixCardBtn.addEventListener('click', openMatrixModal);
+    el.closeMatrixModalBtn.addEventListener('click', closeMatrixModal);
+    el.matrixModal.addEventListener('click', (e) => {
+      if (e.target === el.matrixModal) closeMatrixModal();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !el.matrixModal.classList.contains('hidden')) {
+        closeMatrixModal();
+      }
+    });
+
+    el.copyLineBtn.addEventListener('click', () => copyText('@khonklang'));
+
+    // Initial Render
+    renderTopTabs();
+    renderPrecious();
+    renderCI50();
+    renderDiseases();
+    lucide.createIcons();
+  </script>
+</body>
+</html>
